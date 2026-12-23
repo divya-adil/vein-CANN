@@ -1,0 +1,66 @@
+% Requires: \usepackage{graphicx}
+% Figure files: copy from extrapolation/results/figures/ into figures/ (or adjust the paths).
+
+\subsection*{Virtual inflation beyond the tested pressure range}
+\label{sec:virtual_inflation}
+
+To assess whether the reduced SEF, and in particular its cubic recruitment terms and coupling terms, produces physically reasonable stress growth beyond the tested range of 30~mmHg, we performed a virtual inflation experiment on all nine native veins. We used the fitted linear parameters in Table~\ref{tab:plaincubic_tied_d1d2_parameters} and the nonlinear parameters in Table~\ref{tab:plaincubic_tied_d1d2_nonlinear} without modification; recomputing the stresses at the experimental data points reproduced the fitted model predictions exactly.
+
+Each vein was idealized as a thin-walled cylinder with its measured unloaded mid-wall radius $R$ and wall thickness $H$. The axial stretch $\lambda_z$ was held at the in vivo value of the corresponding experiment, and the circumferential stretch $\lambda_\theta$ was increased incrementally. Assuming incompressibility, the loaded wall thickness and inner radius are
+\begin{equation}
+h = \frac{H}{\lambda_\theta \lambda_z}, \qquad
+r_i = R\,\lambda_\theta - \frac{h}{2},
+\end{equation}
+and the transmural pressure follows from equilibrium,
+\begin{equation}
+P = \frac{\sigma_\theta\, h}{r_i},
+\end{equation}
+where $\sigma_\theta$ is the circumferential stress predicted by the fitted model. Inflation was continued until $P = 200$~mmHg. Beyond the largest circumferential stretch reached in the experiments, we checked that (i) the pressure increased monotonically with diameter, (ii) the circumferential tangent stiffness $d\sigma_\theta/d\lambda_\theta$ remained positive and increased with pressure, and (iii) the axial stress $\sigma_z$ remained tensile. We also tracked the contribution of each term of the SEF to $\sigma_\theta$ and $\sigma_z$. The analysis was repeated with the axial stretch increased and decreased by 5\%.
+
+All nine veins satisfied these criteria for all three axial stretches. The model pressure at the largest tested stretch was 22--35~mmHg, consistent with the experimental limit. Beyond this point, all veins showed a progressively stiffening pressure--diameter response (Figure~\ref{fig:virtual_inflation_pd}, Table~\ref{tab:virtual_inflation}), with the circumferential tangent stiffness increasing by a factor of 3.3--13.6 between 30 and 200~mmHg (Figure~\ref{fig:virtual_inflation_stiffness}). The cubic recruitment terms ($c_\theta$ and $c_d$) carried 75--100\% of the circumferential stress at 30~mmHg and 96--100\% at 200~mmHg (Figure~\ref{fig:virtual_inflation_terms}); their growth produced smooth stiffening without unbounded stress increase over the investigated range. The coupling terms remained small: together they contributed at most 4\% of $\sigma_\theta$ at 200~mmHg and never reduced it. The linear $I_8$ term reduced the axial stress, by up to 71\% in IVC1, but the total axial stress remained tensile in all cases. Saphenous2 was an exception to the strong stiffening seen in the other veins: its diameter increased to approximately three times the unloaded value at 200~mmHg, reflecting the small magnitude of its fitted parameters and the limited constraint the data place on its high-pressure response.
+
+These results indicate that the reduced SEF extrapolates in a physically plausible manner up to 200~mmHg. The analysis is limited by the thin-walled idealization, which neglects transmural stress gradients, residual stress, and active smooth muscle tone, and it evaluates only the inflation path rather than general material stability. In addition, the wall thickness of the jugular veins was recorded as a nominal value of 1~mm, so the absolute pressures for these samples are approximate.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Virtual inflation of the nine native veins at the in vivo axial stretch: circumferential stretch $\lambda_\theta$ at the largest tested stretch, at 100~mmHg, and at 200~mmHg, and the outer diameter (OD) in the unloaded state and at 100 and 200~mmHg.}
+\label{tab:virtual_inflation}
+\begin{tabular}{lrrrrrr}
+\hline
+ & \multicolumn{3}{c}{$\lambda_\theta$ [-]} & \multicolumn{3}{c}{OD [mm]} \\
+Sample & data limit & 100 mmHg & 200 mmHg & unloaded & 100 mmHg & 200 mmHg \\
+\hline
+IVC1        & 1.22 & 1.31 & 1.34 & 11.9 & 14.5 & 14.8 \\
+IVC2        & 1.85 & 1.96 & 2.05 &  9.9 & 17.1 & 17.8 \\
+IVC3        & 1.12 & 1.14 & 1.15 & 12.8 & 13.8 & 14.0 \\
+jugular1    & 2.02 & 2.29 & 2.56 &  7.6 & 15.6 & 17.3 \\
+jugular2    & 1.76 & 1.96 & 2.14 &  7.4 & 12.9 & 14.0 \\
+jugular3    & 1.58 & 1.64 & 1.69 &  9.4 & 14.2 & 14.6 \\
+saphaneous1 & 1.15 & 1.27 & 1.34 &  4.8 &  5.7 &  6.0 \\
+saphaneous2 & 1.45 & 2.44 & 3.38 &  4.5 &  9.9 & 13.6 \\
+saphaneous3 & 1.60 & 1.82 & 1.90 &  4.2 &  6.8 &  7.1 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/pressure_diameter.pdf}
+\caption{Virtual inflation of the nine native veins to 200~mmHg at the in vivo axial stretch. Solid lines show the pressure--outer diameter response predicted by the fitted model; black dots show the measured data; the shaded region marks the tested pressure range. Dashed horizontal lines mark 100 and 140~mmHg.}
+\label{fig:virtual_inflation_pd}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/term_contributions.pdf}
+\caption{Contribution of each term of the reduced SEF to the circumferential stress $\sigma_\theta$ during virtual inflation (stacked areas; black line, total). The vertical dashed line marks the model pressure at the largest tested circumferential stretch.}
+\label{fig:virtual_inflation_terms}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{figures/tangent_stiffness.pdf}
+\caption{Circumferential tangent stiffness $d\sigma_\theta/d\lambda_\theta$ (log scale) from the largest tested stretch to 200~mmHg. Colors indicate vein type (red, IVC; blue, jugular; green, saphenous).}
+\label{fig:virtual_inflation_stiffness}
+\end{figure}
