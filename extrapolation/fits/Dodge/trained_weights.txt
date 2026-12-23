@@ -1,0 +1,230 @@
+============================================================
+VEIN CANN MODEL WEIGHTS WITH RECRUITMENT AND SINGLE-NETWORK STRAIN TERMS
+============================================================
+
+FIBER RECRUITMENT PARAMETERS (BETA SLACK-STRETCH DISTRIBUTION)
+------------------------------------------------------------
+   f: lambda_lb=1.170953, lambda_ub=1.646320, alpha=4.488705, beta=4.488705, tau=0.012560
+   s: lambda_lb=1.044008, lambda_ub=1.510791, alpha=4.488705, beta=4.488705, tau=0.010001
+  el: lambda_lb=1.186903, lambda_ub=1.704256, alpha=4.488705, beta=4.488705, tau=0.010054
+ smc: lambda_lb=1.201340, lambda_ub=1.712121, alpha=4.488705, beta=4.488705, tau=0.012514
+
+============================================================
+GREEN-STRAIN CANDIDATES INSIDE SHARED PSI NETWORK
+------------------------------------------------------------
+Polynomial basis terms requested: 7
+Include linear strain terms: True
+Strain basis scale mode: auto
+All rows below feed the same final wx2 layer as invariant candidates.
+
+  [47] E_θ              scale=3.794488e-01 w_sub=-0.000000e+00 kernel=0.000000e+00 eff_norm=-0.000000e+00 eff_raw=-0.000000e+00
+  [48] E_z              scale=8.877780e-01 w_sub=3.831070e-01 kernel=3.824905e-01 eff_norm=1.465348e-01 eff_raw=1.650579e-01
+  [49] E_θ²             scale=1.439814e-01 w_sub=2.059893e-01 kernel=2.059879e-01 eff_norm=4.243130e-02 eff_raw=2.947000e-01
+  [50] E_z²             scale=7.881498e-01 w_sub=-0.000000e+00 kernel=0.000000e+00 eff_norm=-0.000000e+00 eff_raw=-0.000000e+00
+  [51] E_θ·E_z          scale=3.291602e-01 w_sub=1.708189e-01 kernel=1.708172e-01 eff_norm=2.917880e-02 eff_raw=8.864619e-02
+  [52] E_θ³             scale=5.463356e-02 w_sub=-0.000000e+00 kernel=0.000000e+00 eff_norm=-0.000000e+00 eff_raw=-0.000000e+00
+  [53] E_z³             scale=6.997021e-01 w_sub=-0.000000e+00 kernel=0.000000e+00 eff_norm=-0.000000e+00 eff_raw=-0.000000e+00
+  [54] E_θ⁴             scale=2.073064e-02 w_sub=-0.000000e+00 kernel=0.000000e+00 eff_norm=-0.000000e+00 eff_raw=-0.000000e+00
+  [55] E_z⁴             scale=6.211801e-01 w_sub=3.447567e-01 kernel=3.447668e-01 eff_norm=1.188607e-01 eff_raw=1.913465e-01
+
+============================================================
+FIBER DISPERSION PARAMETERS
+------------------------------------------------------------
+kappa_f: 0.169361
+kappa_s: 0.000799
+phi1 (deg): -40.12°
+phi2 (deg): 0.00°
+phiel (deg): 90.00°
+phismc (deg): 0.00°
+
+============================================================
+PSI MODEL WEIGHTS (Invariant-based)
+============================================================
+
+I1 weights:
+----------------------------------------
+Layer 1 (Linear): kernel
+[[-0.]]
+Layer 2 (Exp linear): kernel
+[[-0.]]
+Layer 3 (Quadratic): kernel
+[[-0.]]
+Layer 4 (Exp quadratic): kernel
+[[-0.]]
+Layer 5 (xlog linear): kernel
+[[-0.]]
+Layer 6 (xlog quadratic): kernel
+[[-0.]]
+Layer 7 (Cubic): kernel
+[[-0.]]
+
+I2 weights:
+----------------------------------------
+Layer 1 (Linear): kernel
+[[-0.]]
+Layer 2 (Exp linear): kernel
+[[-0.]]
+Layer 3 (Quadratic): kernel
+[[-0.]]
+Layer 4 (Exp quadratic): kernel
+[[-0.]]
+Layer 5 (xlog linear): kernel
+[[-0.]]
+Layer 6 (xlog quadratic): kernel
+[[-0.]]
+Layer 7 (Cubic): kernel
+[[-0.]]
+
+I4f weights:
+----------------------------------------
+Layer 1 (Linear): kernel
+[[-0.]]
+Layer 2 (Exp linear): kernel
+[[-0.]]
+Layer 3 (Quadratic): kernel
+[[-0.]]
+Layer 4 (Exp quadratic): kernel
+[[-0.]]
+Layer 5 (xlog linear): kernel
+[[-0.]]
+Layer 6 (xlog quadratic): kernel
+[[-0.]]
+Layer 7 (Cubic): kernel
+[[-0.]]
+
+I4s weights:
+----------------------------------------
+Layer 1 (Linear): kernel
+[[-0.]]
+Layer 2 (Exp linear): kernel
+[[-0.]]
+Layer 3 (Quadratic): kernel
+[[0.341493]]
+Layer 4 (Exp quadratic): kernel
+[[1.273764]]
+Layer 5 (xlog linear): kernel
+[[0.091224]]
+Layer 6 (xlog quadratic): kernel
+[[-0.]]
+Layer 7 (Cubic): kernel
+[[-0.]]
+
+I4el weights:
+----------------------------------------
+Layer 1 (Linear): kernel
+[[-0.]]
+Layer 2 (Exp linear): kernel
+[[-0.]]
+Layer 3 (Quadratic): kernel
+[[-0.]]
+Layer 4 (Exp quadratic): kernel
+[[-0.]]
+Layer 5 (xlog linear): kernel
+[[-0.]]
+Layer 6 (xlog quadratic): kernel
+[[1.011878]]
+Layer 7 (Cubic): kernel
+[[-0.]]
+
+I4smc weights:
+----------------------------------------
+Layer 1 (Linear): kernel
+[[0.275773]]
+Layer 2 (Exp linear): kernel
+[[-0.]]
+Layer 3 (Quadratic): kernel
+[[-0.]]
+Layer 4 (Exp quadratic): kernel
+[[-0.]]
+Layer 5 (xlog linear): kernel
+[[-0.]]
+Layer 6 (xlog quadratic): kernel
+[[-0.]]
+Layer 7 (Cubic): kernel
+[[-0.]]
+
+I8fs weights:
+----------------------------------------
+Layer 1 (Linear): kernel
+[[-0.]]
+Layer 2 (Exp linear): kernel
+[[-0.]]
+Layer 3 (Quadratic): kernel
+[[-0.]]
+Layer 4 (Exp quadratic): kernel
+[[-0.]]
+Layer 5 (Cubic): kernel
+[[-0.]]
+
+============================================================
+FINAL W_ANN LAYER (combined weights across all invariant sub-networks)
+============================================================
+
+kernel (shape (56, 1)):
+
+  I1 contributions:
+    [0] (Linear          ): 0.000000
+    [1] (Exp linear      ): 0.000000
+    [2] (Quadratic       ): 0.000000
+    [3] (Exp quadratic   ): 0.000000
+    [4] (xlog linear     ): 0.000000
+    [5] (xlog quadratic  ): 0.000000
+    [6] (Cubic           ): 0.000000
+  I2 contributions:
+    [7] (Linear          ): 0.000000
+    [8] (Exp linear      ): 0.000000
+    [9] (Quadratic       ): 0.000000
+    [10] (Exp quadratic   ): 0.000000
+    [11] (xlog linear     ): 0.000000
+    [12] (xlog quadratic  ): 0.000000
+    [13] (Cubic           ): 0.000000
+  I4f contributions:
+    [14] (Linear          ): 0.000000
+    [15] (Exp linear      ): 0.000000
+    [16] (Quadratic       ): 0.000000
+    [17] (Exp quadratic   ): 0.000000
+    [18] (xlog linear     ): 0.000000
+    [19] (xlog quadratic  ): 0.000000
+    [20] (Cubic           ): 0.000000
+  I4s contributions:
+    [21] (Linear          ): 0.000000
+    [22] (Exp linear      ): 0.000000
+    [23] (Quadratic       ): 0.339134
+    [24] (Exp quadratic   ): 1.493308
+    [25] (xlog linear     ): 0.098907
+    [26] (xlog quadratic  ): 0.000000
+    [27] (Cubic           ): 0.000000
+  I4el contributions:
+    [28] (Linear          ): 0.000000
+    [29] (Exp linear      ): 0.000000
+    [30] (Quadratic       ): 0.000000
+    [31] (Exp quadratic   ): 0.000000
+    [32] (xlog linear     ): 0.000000
+    [33] (xlog quadratic  ): 0.850828
+    [34] (Cubic           ): 0.000000
+  I4smc contributions:
+    [35] (Linear          ): 0.275696
+    [36] (Exp linear      ): 0.000000
+    [37] (Quadratic       ): 0.000000
+    [38] (Exp quadratic   ): 0.000000
+    [39] (xlog linear     ): 0.000000
+    [40] (xlog quadratic  ): 0.000000
+    [41] (Cubic           ): 0.000000
+  I8fs contributions:
+    [42] (Linear          ): 0.000000
+    [43] (Exp linear      ): 0.000000
+    [44] (Quadratic       ): 0.000000
+    [45] (Exp quadratic   ): 0.000000
+    [46] (Cubic           ): 0.000000
+  strain contributions:
+    [47] (E_θ             ): 0.000000
+    [48] (E_z             ): 0.382491
+    [49] (E_θ²            ): 0.205988
+    [50] (E_z²            ): 0.000000
+    [51] (E_θ·E_z         ): 0.170817
+    [52] (E_θ³            ): 0.000000
+    [53] (E_z³            ): 0.000000
+    [54] (E_θ⁴            ): 0.000000
+    [55] (E_z⁴            ): 0.344767
+
+  Total W_ANN input rows: 56

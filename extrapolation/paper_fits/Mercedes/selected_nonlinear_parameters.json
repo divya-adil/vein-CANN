@@ -1,0 +1,331 @@
+{
+  "animal": "Mercedes",
+  "k": 8,
+  "lhs_candidate": 1450,
+  "lhs_kind": "polished",
+  "no_recruit_families": [
+    "el"
+  ],
+  "pair_diagonal_families": true,
+  "selected_terms": [
+    {
+      "group": "invariant",
+      "inv": "I1",
+      "term": "Linear",
+      "term_key": "invariant | I1 | Linear",
+      "scale": 1.0
+    },
+    {
+      "group": "invariant",
+      "inv": "I2",
+      "term": "Linear",
+      "term_key": "invariant | I2 | Linear",
+      "scale": 1.0
+    },
+    {
+      "group": "invariant",
+      "inv": "I4smc",
+      "term": "Cubic",
+      "term_key": "invariant | I4smc | Cubic",
+      "scale": 1.0
+    },
+    {
+      "group": "invariant",
+      "inv": "I4f",
+      "term": "Cubic",
+      "term_key": "invariant | I4f | Cubic",
+      "scale": 1.0
+    },
+    {
+      "group": "invariant",
+      "inv": "I4s",
+      "term": "Cubic",
+      "term_key": "invariant | I4s | Cubic",
+      "scale": 1.0
+    },
+    {
+      "group": "invariant",
+      "inv": "I4el",
+      "term": "Exp linear",
+      "term_key": "invariant | I4el | Exp linear",
+      "scale": 1.0
+    },
+    {
+      "group": "invariant",
+      "inv": "I8fs",
+      "term": "Linear",
+      "term_key": "invariant | I8fs | Linear",
+      "scale": 1.0
+    },
+    {
+      "group": "strain",
+      "inv": "strain",
+      "term": "E_\u03b8\u00b7E_z",
+      "term_key": "strain | strain | E_\u03b8\u00b7E_z",
+      "scale": 1.0
+    }
+  ],
+  "coefficients": [
+    {
+      "term_key": "invariant | I1 | Linear",
+      "coefficient": 0.0,
+      "col_norm": 3222.6269329982106
+    },
+    {
+      "term_key": "invariant | I2 | Linear",
+      "coefficient": 0.0,
+      "col_norm": 7606.156284305031
+    },
+    {
+      "term_key": "invariant | I4smc | Cubic",
+      "coefficient": 0.7068297788746176,
+      "col_norm": 303.8724144715422
+    },
+    {
+      "term_key": "invariant | I4f | Cubic",
+      "coefficient": 320.2512754552803,
+      "col_norm": 0.6316535788287455
+    },
+    {
+      "term_key": "invariant | I4s | Cubic",
+      "coefficient": 320.2512754552803,
+      "col_norm": 0.6316535788287455
+    },
+    {
+      "term_key": "invariant | I4el | Exp linear",
+      "coefficient": 0.010944760627468636,
+      "col_norm": 24321.824253057155
+    },
+    {
+      "term_key": "invariant | I8fs | Linear",
+      "coefficient": 0.05844019571447625,
+      "col_norm": 3372.559279574227
+    },
+    {
+      "term_key": "strain | strain | E_\u03b8\u00b7E_z",
+      "coefficient": 0.0,
+      "col_norm": 719.8206881863291
+    }
+  ],
+  "animal_params": {
+    "recruit": {
+      "f": {
+        "lambda_lb": 1.0318321880905845,
+        "lambda_ub": 1.1215306392672482,
+        "alpha": 4.488704681396484,
+        "beta": 4.488704681396484,
+        "tau": 0.0025000006426125747,
+        "dist_type": "lognormal",
+        "shift_mode": "inverse",
+        "ref_lambda_theta": 1.0199562311172483,
+        "ref_lambda_z": 1.3930000066757202,
+        "logn_mu": -2.8638927936553955,
+        "logn_sigma": 0.7686819622776615
+      },
+      "s": {
+        "lambda_lb": 1.0318321880905845,
+        "lambda_ub": 1.1215306392672482,
+        "alpha": 4.488704681396484,
+        "beta": 4.488704681396484,
+        "tau": 0.0025000006426125747,
+        "dist_type": "lognormal",
+        "shift_mode": "inverse",
+        "ref_lambda_theta": 1.0199562311172483,
+        "ref_lambda_z": 1.3930000066757202,
+        "logn_mu": -2.8638927936553955,
+        "logn_sigma": 0.7686819622776615
+      },
+      "el": {
+        "lambda_lb": 1.0393025757697518,
+        "lambda_ub": 1.300968772170574,
+        "alpha": 4.488704681396484,
+        "beta": 4.488704681396484,
+        "tau": 0.09300604413682367,
+        "dist_type": "lognormal",
+        "shift_mode": "inverse",
+        "ref_lambda_theta": 1.0199562311172483,
+        "ref_lambda_z": 1.3930000066757202,
+        "logn_mu": -2.4687981605529785,
+        "logn_sigma": 0.655664192271629
+      },
+      "smc": {
+        "lambda_lb": 0.7500292836353977,
+        "lambda_ub": 1.6373831879868594,
+        "alpha": 4.488704681396484,
+        "beta": 4.488704681396484,
+        "tau": 0.021963898056285173,
+        "dist_type": "lognormal",
+        "shift_mode": "inverse",
+        "ref_lambda_theta": 1.0199562311172483,
+        "ref_lambda_z": 1.3930000066757202,
+        "logn_mu": -1.034019947052002,
+        "logn_sigma": 0.4140347708728903
+      }
+    },
+    "kappa_f": 9.051253704178436e-05,
+    "kappa_s": 9.051253704178436e-05,
+    "phi_f": 0.010177898492494876,
+    "phi_s": -0.010177898492494876,
+    "phi_el": 2.007128639793479,
+    "phi_smc": -0.4363323129985824,
+    "curve_offsets": [
+      {
+        "curve_id": "fl10",
+        "family": "f",
+        "delta_lb": 0.0
+      },
+      {
+        "curve_id": "fl10",
+        "family": "s",
+        "delta_lb": 0.0
+      },
+      {
+        "curve_id": "fl10",
+        "family": "el",
+        "delta_lb": 0.0
+      },
+      {
+        "curve_id": "fl10",
+        "family": "smc",
+        "delta_lb": 0.0
+      },
+      {
+        "curve_id": "fl100",
+        "family": "f",
+        "delta_lb": 0.0118503756821155
+      },
+      {
+        "curve_id": "fl100",
+        "family": "s",
+        "delta_lb": -1.2692959531175253e-33
+      },
+      {
+        "curve_id": "fl100",
+        "family": "el",
+        "delta_lb": 0.0254589598625898
+      },
+      {
+        "curve_id": "fl100",
+        "family": "smc",
+        "delta_lb": 0.0
+      },
+      {
+        "curve_id": "fl140",
+        "family": "f",
+        "delta_lb": 0.0071079786866903
+      },
+      {
+        "curve_id": "fl140",
+        "family": "s",
+        "delta_lb": 1.528902962141666e-33
+      },
+      {
+        "curve_id": "fl140",
+        "family": "el",
+        "delta_lb": -0.071230724453926
+      },
+      {
+        "curve_id": "fl140",
+        "family": "smc",
+        "delta_lb": 0.0
+      },
+      {
+        "curve_id": "fl60",
+        "family": "f",
+        "delta_lb": -0.0051686451770365
+      },
+      {
+        "curve_id": "fl60",
+        "family": "s",
+        "delta_lb": -3.965253767655551e-34
+      },
+      {
+        "curve_id": "fl60",
+        "family": "el",
+        "delta_lb": 0.0525149069726467
+      },
+      {
+        "curve_id": "fl60",
+        "family": "smc",
+        "delta_lb": 0.0
+      },
+      {
+        "curve_id": "pd100",
+        "family": "f",
+        "delta_lb": 0.0701057463884353
+      },
+      {
+        "curve_id": "pd100",
+        "family": "s",
+        "delta_lb": -6.30045732504301e-34
+      },
+      {
+        "curve_id": "pd100",
+        "family": "el",
+        "delta_lb": -1.1642843095605992e-14
+      },
+      {
+        "curve_id": "pd100",
+        "family": "smc",
+        "delta_lb": -3.9410725631621915e-34
+      },
+      {
+        "curve_id": "pd105",
+        "family": "f",
+        "delta_lb": 0.1300698667764663
+      },
+      {
+        "curve_id": "pd105",
+        "family": "s",
+        "delta_lb": 8.391552031737949e-34
+      },
+      {
+        "curve_id": "pd105",
+        "family": "el",
+        "delta_lb": 1.6975549926249306e-14
+      },
+      {
+        "curve_id": "pd105",
+        "family": "smc",
+        "delta_lb": 9.359095921770006e-34
+      },
+      {
+        "curve_id": "pd95",
+        "family": "f",
+        "delta_lb": 0.0044374419376254
+      },
+      {
+        "curve_id": "pd95",
+        "family": "s",
+        "delta_lb": 1.3467644287500717e-33
+      },
+      {
+        "curve_id": "pd95",
+        "family": "el",
+        "delta_lb": 1.2626874304716255e-14
+      },
+      {
+        "curve_id": "pd95",
+        "family": "smc",
+        "delta_lb": -1.2798711778421025e-33
+      }
+    ],
+    "exp_coeff": {
+      "I1": 1.0,
+      "I2": 1.0,
+      "I4f": 1.0,
+      "I4s": 1.0,
+      "I4h": 1.0,
+      "I4d": 1.0,
+      "I4el": 2.579357208369711,
+      "I4z": 1.0,
+      "I4smc": 1.0,
+      "I4theta": 1.0,
+      "I8fs": 1.0
+    }
+  },
+  "stress_scale": {
+    "theta_max": 26.8345656457339,
+    "z_max": 22.6497304149033
+  }
+}

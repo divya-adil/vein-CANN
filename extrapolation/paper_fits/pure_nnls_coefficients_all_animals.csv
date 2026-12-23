@@ -1,0 +1,73 @@
+animal,k,lhs_candidate,lhs_kind,selected_rank,group,inv,term,coefficient,coefficient_nonnegative,scale,term_key,column_norm,source_start
+IVC_Dodge,8,4081,polished,1,invariant,I1,Linear,0.0,True,1.0,invariant | I1 | Linear,4129.074088246399,start_plaincubic_winner
+IVC_Dodge,8,4081,polished,2,invariant,I2,Linear,0.0,True,1.0,invariant | I2 | Linear,8331.102668966976,start_plaincubic_winner
+IVC_Dodge,8,4081,polished,3,invariant,I4smc,Cubic,58633.54734288711,True,1.0,invariant | I4smc | Cubic,0.0065923095478796,start_plaincubic_winner
+IVC_Dodge,8,4081,polished,4,invariant,I4f,Cubic,17.748153601091815,True,1.0,invariant | I4f | Cubic,3.655276803112296,start_plaincubic_winner
+IVC_Dodge,8,4081,polished,5,invariant,I4s,Cubic,17.748153601091815,True,1.0,invariant | I4s | Cubic,3.655276803112296,start_plaincubic_winner
+IVC_Dodge,8,4081,polished,6,invariant,I4el,Exp linear,0.1759401552204182,True,1.0,invariant | I4el | Exp linear,8620.546561648736,start_plaincubic_winner
+IVC_Dodge,8,4081,polished,7,invariant,I8fs,Linear,0.153009848604795,True,1.0,invariant | I8fs | Linear,5280.098037967931,start_plaincubic_winner
+IVC_Dodge,8,4081,polished,8,strain,strain,E_θ·E_z,0.0985855819458504,True,1.0,strain | strain | E_θ·E_z,857.9290179043722,start_plaincubic_winner
+IVC_Lexus,8,1888,polished,1,invariant,I1,Linear,0.0,True,1.0,invariant | I1 | Linear,5344.260892265114,start_plaincubic_winner
+IVC_Lexus,8,1888,polished,2,invariant,I2,Linear,0.0,True,1.0,invariant | I2 | Linear,11765.200386649823,start_plaincubic_winner
+IVC_Lexus,8,1888,polished,3,invariant,I4smc,Cubic,15.04228409251584,True,1.0,invariant | I4smc | Cubic,27.473229022308967,start_plaincubic_winner
+IVC_Lexus,8,1888,polished,4,invariant,I4f,Cubic,4812.047802286884,True,1.0,invariant | I4f | Cubic,0.0593401290027498,start_plaincubic_winner
+IVC_Lexus,8,1888,polished,5,invariant,I4s,Cubic,4812.047802286884,True,1.0,invariant | I4s | Cubic,0.0593401290027498,start_plaincubic_winner
+IVC_Lexus,8,1888,polished,6,invariant,I4el,Exp linear,0.0598452326247925,True,1.0,invariant | I4el | Exp linear,9663.88281612218,start_plaincubic_winner
+IVC_Lexus,8,1888,polished,7,invariant,I8fs,Linear,0.0913814459343726,True,1.0,invariant | I8fs | Linear,5596.3617130296725,start_plaincubic_winner
+IVC_Lexus,8,1888,polished,8,strain,strain,E_θ·E_z,0.0473636805056337,True,1.0,strain | strain | E_θ·E_z,1357.5542363623426,start_plaincubic_winner
+Mercedes,8,1450,polished,1,invariant,I1,Linear,0.0,True,1.0,invariant | I1 | Linear,3222.6269329982106,start_plaincubic_winner
+Mercedes,8,1450,polished,2,invariant,I2,Linear,0.0,True,1.0,invariant | I2 | Linear,7606.156284305031,start_plaincubic_winner
+Mercedes,8,1450,polished,3,invariant,I4smc,Cubic,0.7068297788746176,True,1.0,invariant | I4smc | Cubic,303.8724144715422,start_plaincubic_winner
+Mercedes,8,1450,polished,4,invariant,I4f,Cubic,320.2512754552803,True,1.0,invariant | I4f | Cubic,0.6316535788287455,start_plaincubic_winner
+Mercedes,8,1450,polished,5,invariant,I4s,Cubic,320.2512754552803,True,1.0,invariant | I4s | Cubic,0.6316535788287455,start_plaincubic_winner
+Mercedes,8,1450,polished,6,invariant,I4el,Exp linear,0.0109447606274686,True,1.0,invariant | I4el | Exp linear,24321.824253057155,start_plaincubic_winner
+Mercedes,8,1450,polished,7,invariant,I8fs,Linear,0.0584401957144762,True,1.0,invariant | I8fs | Linear,3372.559279574227,start_plaincubic_winner
+Mercedes,8,1450,polished,8,strain,strain,E_θ·E_z,0.0,True,1.0,strain | strain | E_θ·E_z,719.8206881863291,start_plaincubic_winner
+jugular_106,8,1415,polished,1,invariant,I1,Linear,0.0,True,1.0,invariant | I1 | Linear,5854.896922819446,start_tied_i4_winner
+jugular_106,8,1415,polished,2,invariant,I2,Linear,0.0,True,1.0,invariant | I2 | Linear,11623.748583438532,start_tied_i4_winner
+jugular_106,8,1415,polished,3,invariant,I4smc,Cubic,34730.03082460174,True,1.0,invariant | I4smc | Cubic,0.0253133675902456,start_tied_i4_winner
+jugular_106,8,1415,polished,4,invariant,I4f,Cubic,0.0242232051478923,True,1.0,invariant | I4f | Cubic,7052.336858449205,start_tied_i4_winner
+jugular_106,8,1415,polished,5,invariant,I4s,Cubic,0.0242232051478923,True,1.0,invariant | I4s | Cubic,7052.336858449205,start_tied_i4_winner
+jugular_106,8,1415,polished,6,invariant,I4el,Exp linear,0.0046447538682476,True,1.0,invariant | I4el | Exp linear,46645.76601183443,start_tied_i4_winner
+jugular_106,8,1415,polished,7,invariant,I8fs,Linear,0.042040128558862,True,1.0,invariant | I8fs | Linear,8307.448667326582,start_tied_i4_winner
+jugular_106,8,1415,polished,8,strain,strain,E_θ·E_z,0.0,True,1.0,strain | strain | E_θ·E_z,1223.8687968009483,start_tied_i4_winner
+jugular_142,8,62,polished,1,invariant,I1,Linear,0.0,True,1.0,invariant | I1 | Linear,4042.2221084219664,start_tied_i4_winner
+jugular_142,8,62,polished,2,invariant,I2,Linear,0.0051791170229138,True,1.0,invariant | I2 | Linear,8727.171161892144,start_tied_i4_winner
+jugular_142,8,62,polished,3,invariant,I4smc,Cubic,5.335626467530709,True,1.0,invariant | I4smc | Cubic,97.02328527790922,start_tied_i4_winner
+jugular_142,8,62,polished,4,invariant,I4f,Cubic,45.89329231536769,True,1.0,invariant | I4f | Cubic,5.8008228382035645,start_tied_i4_winner
+jugular_142,8,62,polished,5,invariant,I4s,Cubic,45.89329231536769,True,1.0,invariant | I4s | Cubic,5.8008228382035645,start_tied_i4_winner
+jugular_142,8,62,polished,6,invariant,I4el,Exp linear,0.0,True,1.0,invariant | I4el | Exp linear,584636.5294217815,start_tied_i4_winner
+jugular_142,8,62,polished,7,invariant,I8fs,Linear,0.0,True,1.0,invariant | I8fs | Linear,3209.826744006336,start_tied_i4_winner
+jugular_142,8,62,polished,8,strain,strain,E_θ·E_z,0.0,True,1.0,strain | strain | E_θ·E_z,606.7072933922685,start_tied_i4_winner
+jugular_143,8,1749,polished,1,invariant,I1,Linear,0.0,True,1.0,invariant | I1 | Linear,4913.884036929786,start_plaincubic_winner
+jugular_143,8,1749,polished,2,invariant,I2,Linear,0.0,True,1.0,invariant | I2 | Linear,11933.103814530532,start_plaincubic_winner
+jugular_143,8,1749,polished,3,invariant,I4smc,Cubic,18.10427624612024,True,1.0,invariant | I4smc | Cubic,47.534401934061904,start_plaincubic_winner
+jugular_143,8,1749,polished,4,invariant,I4f,Cubic,50.51526550747392,True,1.0,invariant | I4f | Cubic,2.3201088648366137,start_plaincubic_winner
+jugular_143,8,1749,polished,5,invariant,I4s,Cubic,50.51526550747392,True,1.0,invariant | I4s | Cubic,2.3201088648366137,start_plaincubic_winner
+jugular_143,8,1749,polished,6,invariant,I4el,Exp linear,0.0436399524509327,True,1.0,invariant | I4el | Exp linear,6494.051162461517,start_plaincubic_winner
+jugular_143,8,1749,polished,7,invariant,I8fs,Linear,0.0117885372431075,True,1.0,invariant | I8fs | Linear,7009.3400194846,start_plaincubic_winner
+jugular_143,8,1749,polished,8,strain,strain,E_θ·E_z,0.1397049383665136,True,1.0,strain | strain | E_θ·E_z,836.279013053937,start_plaincubic_winner
+saphaneous1,8,1146,polished,1,invariant,I1,Linear,0.0,True,1.0,invariant | I1 | Linear,6481.683250469212,start_tied_i4_winner
+saphaneous1,8,1146,polished,2,invariant,I2,Linear,0.0,True,1.0,invariant | I2 | Linear,14077.713613119113,start_tied_i4_winner
+saphaneous1,8,1146,polished,3,invariant,I4smc,Cubic,4732.728657966368,True,1.0,invariant | I4smc | Cubic,0.0615254575488693,start_tied_i4_winner
+saphaneous1,8,1146,polished,4,invariant,I4f,Cubic,3.079977310735109,True,1.0,invariant | I4f | Cubic,64.47851656354125,start_tied_i4_winner
+saphaneous1,8,1146,polished,5,invariant,I4s,Cubic,3.079977310735109,True,1.0,invariant | I4s | Cubic,64.47851656354125,start_tied_i4_winner
+saphaneous1,8,1146,polished,6,invariant,I4el,Exp linear,0.0548592445476206,True,1.0,invariant | I4el | Exp linear,18996.590862315523,start_tied_i4_winner
+saphaneous1,8,1146,polished,7,invariant,I8fs,Linear,0.0,True,1.0,invariant | I8fs | Linear,4372.42944091486,start_tied_i4_winner
+saphaneous1,8,1146,polished,8,strain,strain,E_θ·E_z,0.1699647672303506,True,1.0,strain | strain | E_θ·E_z,1635.6579053186538,start_tied_i4_winner
+saphaneous4,8,1540,polished,1,invariant,I1,Linear,0.0,True,1.0,invariant | I1 | Linear,7056.268902819311,start_tied_i4_winner
+saphaneous4,8,1540,polished,2,invariant,I2,Linear,0.0,True,1.0,invariant | I2 | Linear,15372.698080239115,start_tied_i4_winner
+saphaneous4,8,1540,polished,3,invariant,I4smc,Cubic,0.0362294717155273,True,1.0,invariant | I4smc | Cubic,27523.52261196348,start_tied_i4_winner
+saphaneous4,8,1540,polished,4,invariant,I4f,Cubic,0.0855936456938439,True,1.0,invariant | I4f | Cubic,2216.9780641956213,start_tied_i4_winner
+saphaneous4,8,1540,polished,5,invariant,I4s,Cubic,0.0855936456938439,True,1.0,invariant | I4s | Cubic,2216.9780641956213,start_tied_i4_winner
+saphaneous4,8,1540,polished,6,invariant,I4el,Exp linear,0.012751555240338,True,1.0,invariant | I4el | Exp linear,30898.605098819917,start_tied_i4_winner
+saphaneous4,8,1540,polished,7,invariant,I8fs,Linear,0.0,True,1.0,invariant | I8fs | Linear,6242.502027266297,start_tied_i4_winner
+saphaneous4,8,1540,polished,8,strain,strain,E_θ·E_z,0.0,True,1.0,strain | strain | E_θ·E_z,1377.6646367426015,start_tied_i4_winner
+saphaneous6,8,356,polished,1,invariant,I1,Linear,0.0114683590916439,True,1.0,invariant | I1 | Linear,5405.326551780629,start_tied_i4_winner
+saphaneous6,8,356,polished,2,invariant,I2,Linear,0.0,True,1.0,invariant | I2 | Linear,13982.662204515376,start_tied_i4_winner
+saphaneous6,8,356,polished,3,invariant,I4smc,Cubic,4.142706931467957,True,1.0,invariant | I4smc | Cubic,125.32125192330628,start_tied_i4_winner
+saphaneous6,8,356,polished,4,invariant,I4f,Cubic,10360377.146113835,True,1.0,invariant | I4f | Cubic,4.320396743829691e-06,start_tied_i4_winner
+saphaneous6,8,356,polished,5,invariant,I4s,Cubic,10360377.146113835,True,1.0,invariant | I4s | Cubic,4.320396743829691e-06,start_tied_i4_winner
+saphaneous6,8,356,polished,6,invariant,I4el,Exp linear,2.031045020178049e-06,True,1.0,invariant | I4el | Exp linear,271681730.439162,start_tied_i4_winner
+saphaneous6,8,356,polished,7,invariant,I8fs,Linear,0.038202692989131,True,1.0,invariant | I8fs | Linear,7559.61985713885,start_tied_i4_winner
+saphaneous6,8,356,polished,8,strain,strain,E_θ·E_z,0.0,True,1.0,strain | strain | E_θ·E_z,2050.6587569274584,start_tied_i4_winner

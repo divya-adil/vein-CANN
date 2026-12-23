@@ -1,0 +1,48 @@
+# Pure-NumPy NNLS refit for Mercedes, k=8
+# regression = weighted NNLS
+# coefficient_nonnegative = True
+# no_neural_network_used = True
+# no_tensorflow_used = True
+# circ_weight = 5.0
+# derivative_mode = analytic
+# lhs_samples = 4096
+# lhs_selected_candidate = 1450 (polished)
+# lhs_objective = combined_RMSE
+# Recruitment, dispersion, fiber angles, and per-curve offsets are
+# fixed at the selected candidate values. Candidate 0 is the
+# animal-specific trained value parsed from learned_recruitment.csv,
+# learned_curve_offsets.csv, and trained_weights.txt.
+
+W_Mercedes_k8(lambda_theta, lambda_z) =
+      +0.000000e+00 * psi[invariant, I1, Linear]
+    + +0.000000e+00 * psi[invariant, I2, Linear]
+    + +7.068298e-01 * psi[invariant, I4smc, Cubic]
+    + +3.202513e+02 * psi[invariant, I4f, Cubic]
+    + +3.202513e+02 * psi[invariant, I4s, Cubic]
+    + +1.094476e-02 * psi[invariant, I4el, Exp linear]
+    + +5.844020e-02 * psi[invariant, I8fs, Linear]
+    + +0.000000e+00 * psi[strain, strain, E_θ·E_z]
+
+# Fixed recruitment parameters (per family):
+#   f: lambda_lb=1.03183 lambda_ub=1.12153 alpha=4.4887 beta=4.4887 tau=0.0025 dist=lognormal shift=inverse
+#   s: lambda_lb=1.03183 lambda_ub=1.12153 alpha=4.4887 beta=4.4887 tau=0.0025 dist=lognormal shift=inverse
+#   el: lambda_lb=1.0393 lambda_ub=1.30097 alpha=4.4887 beta=4.4887 tau=0.093006 dist=lognormal shift=inverse
+#   smc: lambda_lb=0.750029 lambda_ub=1.63738 alpha=4.4887 beta=4.4887 tau=0.0219639 dist=lognormal shift=inverse
+# Fixed dispersion: kappa_f=9.05125e-05  kappa_s=9.05125e-05
+# Fixed angles (deg): phi_f=0.583  phi_s=-0.583  phi_el=115.000  phi_smc=-25.000
+
+# Metrics:
+#   RMSE_theta = 1.41087
+#   RMSE_z = 1.62966
+#   R2_theta = 0.959748
+#   R2_z = 0.850551
+#   R2_overall = 0.93685
+#   R2_weighted = 0.95483
+#   combined_RMSE = 1.54341
+#   weighted_RMSE = 1.46238
+#   RSS = 3468.36
+#   weighted_RSS = 8237.75
+#   AIC = 1277.79
+#   BIC = 1314.78
+#   condition_number = 6.18861e+19
+#   matrix_rank      = 7

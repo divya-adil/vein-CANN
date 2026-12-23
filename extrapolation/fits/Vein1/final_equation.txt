@@ -1,0 +1,87 @@
+FINAL EQUATION FOR Vein 1
+============================================================
+
+Model: vein 4-fiber + I8 + Green-strain single-network CANN (v3 obj6)
+  objective      = direct normalized stress residuals
+  use_recruitment = True
+  energy_topology = single shared wx2 over invariant + strain candidates
+  strain_poly_n_terms = 7
+  strain_include_linear = True
+  strain_basis_scale = auto
+  deprecated use_poly / poly_trainable / poly_regularizer = True / True / 0.001
+  nonneg_weights  = True
+  circ_weight     = 3.5
+  i8fs_init       = 0.1
+  recruit_lb_min  = 0.9
+  recruit_lb_max  = 1.6
+  recruit_ub_max  = 1.9
+  helical_mode    = independent
+  helix_angle_init_deg = 35.0
+  helix_angle_min_deg  = 5.0
+  helix_angle_max_deg  = 85.0
+  train_fiber_angles   = True
+  reg / pen       = L1 / 1e-05
+  survive threshold (|normalized eff weight|) = 1e-07
+
+============================================================
+SURVIVING SINGLE-NETWORK CANDIDATES
+============================================================
+  group      basis      term              idx        scale         w_sub         W_ANN      eff_norm       eff_raw
+  -----------------------------------------------------------------------------------------------------------------------
+  invariant  I1         Quadratic           2   1.0000e+00  1.517975e-01  1.517975e-01  2.304249e-02  2.304249e-02
+  invariant  I4f        Linear             14   1.0000e+00  3.883446e-01  3.883213e-01  1.508025e-01  1.508025e-01
+  invariant  I4s        Quadratic          23   1.0000e+00  1.211033e+00  1.208031e+00  1.462966e+00  1.462966e+00
+  invariant  I4el       Quadratic          30   1.0000e+00  3.447765e-01  3.447765e-01  1.188708e-01  1.188708e-01
+  strain     strain     E_θ²               49   1.7347e-01  2.128063e-01  2.128063e-01  4.528651e-02  2.610596e-01
+  strain     strain     E_z²               50   1.0455e+00  2.534308e-01  2.534306e-01  6.422714e-02  6.143011e-02
+  strain     strain     E_z⁴               55   1.0931e+00  3.268688e-01  3.268671e-01  1.068426e-01  9.773950e-02
+
+============================================================
+SURVIVING INVARIANT TERMS
+============================================================
+  I1     Quadratic        eff_norm= 2.304249e-02
+  I4f    Linear           eff_norm= 1.508025e-01
+  I4s    Quadratic        eff_norm= 1.462966e+00
+  I4el   Quadratic        eff_norm= 1.188708e-01
+
+============================================================
+SURVIVING GREEN-STRAIN TERMS
+============================================================
+  E_θ²             eff_norm= 4.528651e-02 eff_raw= 2.610596e-01 scale= 1.7347e-01
+  E_z²             eff_norm= 6.422714e-02 eff_raw= 6.143011e-02 scale= 1.0455e+00
+  E_z⁴             eff_norm= 1.068426e-01 eff_raw= 9.773950e-02 scale= 1.0931e+00
+
+============================================================
+FIBER DIRECTION + DISPERSION
+============================================================
+  kappa_f      : 0.333139
+  kappa_s      : 0.024221
+  phi_f (deg)  : -54.498
+  phi_s (deg)  : 0.000
+  phi_el (deg) : 90.000
+  phi_smc (deg): 0.000
+
+============================================================
+FIBER RECRUITMENT (Beta slack-stretch)
+============================================================
+     f: lb=1.2109 ub=1.7225 alpha=4.4887 beta=4.4887 tau=0.0124
+     s: lb=0.9768 ub=1.4228 alpha=4.4887 beta=4.4887 tau=0.0100
+    el: lb=1.5983 ub=1.6591 alpha=4.4887 beta=4.4887 tau=0.1268
+   smc: lb=1.2000 ub=1.7117 alpha=4.4887 beta=4.4887 tau=0.0125
+
+============================================================
+FINAL EQUATION
+============================================================
+W_total = Psi_single(invariants, E_θ, E_z)
+
+  W_total = Σ_j (W_ANN[j] · w_j) · normalized_basis_j
+  For Green-strain terms: normalized_basis_j = raw_basis_j / scale_j.
+  All invariant and Green-strain candidates share one wx2 layer.
+
+Surviving invariant contributions:
+  I1: Quadratic=2.3042e-02
+  I4f: Linear=1.5080e-01
+  I4s: Quadratic=1.4630e+00
+  I4el: Quadratic=1.1887e-01
+
+Surviving Green-strain basis: {E_θ², E_z², E_z⁴}

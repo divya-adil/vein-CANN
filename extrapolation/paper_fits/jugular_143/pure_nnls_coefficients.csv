@@ -1,0 +1,9 @@
+animal,k,lhs_candidate,lhs_kind,selected_rank,group,inv,term,coefficient,coefficient_nonnegative,scale,term_key,column_norm
+jugular_143,8,1749,polished,1,invariant,I1,Linear,0.0,True,1.0,invariant | I1 | Linear,4913.884036929786
+jugular_143,8,1749,polished,2,invariant,I2,Linear,0.0,True,1.0,invariant | I2 | Linear,11933.103814530532
+jugular_143,8,1749,polished,3,invariant,I4smc,Cubic,18.10427624612024,True,1.0,invariant | I4smc | Cubic,47.534401934061904
+jugular_143,8,1749,polished,4,invariant,I4f,Cubic,50.51526550747392,True,1.0,invariant | I4f | Cubic,2.3201088648366137
+jugular_143,8,1749,polished,5,invariant,I4s,Cubic,50.51526550747392,True,1.0,invariant | I4s | Cubic,2.3201088648366137
+jugular_143,8,1749,polished,6,invariant,I4el,Exp linear,0.043639952450932745,True,1.0,invariant | I4el | Exp linear,6494.051162461517
+jugular_143,8,1749,polished,7,invariant,I8fs,Linear,0.011788537243107518,True,1.0,invariant | I8fs | Linear,7009.3400194846
+jugular_143,8,1749,polished,8,strain,strain,E_θ·E_z,0.13970493836651363,True,1.0,strain | strain | E_θ·E_z,836.279013053937

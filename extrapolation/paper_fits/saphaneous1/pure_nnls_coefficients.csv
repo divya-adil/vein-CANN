@@ -1,0 +1,9 @@
+animal,k,lhs_candidate,lhs_kind,selected_rank,group,inv,term,coefficient,coefficient_nonnegative,scale,term_key,column_norm
+saphaneous1,8,1146,polished,1,invariant,I1,Linear,0.0,True,1.0,invariant | I1 | Linear,6481.683250469212
+saphaneous1,8,1146,polished,2,invariant,I2,Linear,0.0,True,1.0,invariant | I2 | Linear,14077.713613119113
+saphaneous1,8,1146,polished,3,invariant,I4smc,Cubic,4732.728657966368,True,1.0,invariant | I4smc | Cubic,0.061525457548869344
+saphaneous1,8,1146,polished,4,invariant,I4f,Cubic,3.079977310735109,True,1.0,invariant | I4f | Cubic,64.47851656354125
+saphaneous1,8,1146,polished,5,invariant,I4s,Cubic,3.079977310735109,True,1.0,invariant | I4s | Cubic,64.47851656354125
+saphaneous1,8,1146,polished,6,invariant,I4el,Exp linear,0.054859244547620645,True,1.0,invariant | I4el | Exp linear,18996.590862315523
+saphaneous1,8,1146,polished,7,invariant,I8fs,Linear,0.0,True,1.0,invariant | I8fs | Linear,4372.42944091486
+saphaneous1,8,1146,polished,8,strain,strain,E_θ·E_z,0.1699647672303506,True,1.0,strain | strain | E_θ·E_z,1635.6579053186538

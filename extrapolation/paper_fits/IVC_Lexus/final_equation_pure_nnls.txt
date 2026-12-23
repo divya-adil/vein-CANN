@@ -1,0 +1,48 @@
+# Pure-NumPy NNLS refit for IVC_Lexus, k=8
+# regression = weighted NNLS
+# coefficient_nonnegative = True
+# no_neural_network_used = True
+# no_tensorflow_used = True
+# circ_weight = 1.5
+# derivative_mode = analytic
+# lhs_samples = 4096
+# lhs_selected_candidate = 1888 (polished)
+# lhs_objective = combined_RMSE
+# Recruitment, dispersion, fiber angles, and per-curve offsets are
+# fixed at the selected candidate values. Candidate 0 is the
+# animal-specific trained value parsed from learned_recruitment.csv,
+# learned_curve_offsets.csv, and trained_weights.txt.
+
+W_IVC_Lexus_k8(lambda_theta, lambda_z) =
+      +0.000000e+00 * psi[invariant, I1, Linear]
+    + +0.000000e+00 * psi[invariant, I2, Linear]
+    + +1.504228e+01 * psi[invariant, I4smc, Cubic]
+    + +4.812048e+03 * psi[invariant, I4f, Cubic]
+    + +4.812048e+03 * psi[invariant, I4s, Cubic]
+    + +5.984523e-02 * psi[invariant, I4el, Exp linear]
+    + +9.138145e-02 * psi[invariant, I8fs, Linear]
+    + +4.736368e-02 * psi[strain, strain, E_θ·E_z]
+
+# Fixed recruitment parameters (per family):
+#   f: lambda_lb=1.07048 lambda_ub=2.28662 alpha=4.07582 beta=2.35073 tau=0.00252161 dist=beta shift=off
+#   s: lambda_lb=1.07048 lambda_ub=2.28662 alpha=4.07582 beta=2.35073 tau=0.00252161 dist=beta shift=off
+#   el: lambda_lb=0.759856 lambda_ub=2.17514 alpha=8.80022 beta=5.15908 tau=0.0163512 dist=beta shift=off
+#   smc: lambda_lb=1.74751 lambda_ub=1.75204 alpha=7.64706 beta=2.79761 tau=0.00250434 dist=beta shift=off
+# Fixed dispersion: kappa_f=0.203793  kappa_s=0.203793
+# Fixed angles (deg): phi_f=53.520  phi_s=-53.520  phi_el=85.224  phi_smc=-14.007
+
+# Metrics:
+#   RMSE_theta = 4.79194
+#   RMSE_z = 1.67838
+#   R2_theta = 0.895545
+#   R2_z = 0.959741
+#   R2_overall = 0.920708
+#   R2_weighted = 0.91562
+#   combined_RMSE = 3.84667
+#   weighted_RMSE = 4.08269
+#   RSS = 35482.9
+#   weighted_RSS = 51855.3
+#   AIC = 6475.21
+#   BIC = 6515.69
+#   condition_number = 1.11339e+19
+#   matrix_rank      = 7

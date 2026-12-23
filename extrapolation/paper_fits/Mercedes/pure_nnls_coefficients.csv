@@ -1,0 +1,9 @@
+animal,k,lhs_candidate,lhs_kind,selected_rank,group,inv,term,coefficient,coefficient_nonnegative,scale,term_key,column_norm
+Mercedes,8,1450,polished,1,invariant,I1,Linear,0.0,True,1.0,invariant | I1 | Linear,3222.6269329982106
+Mercedes,8,1450,polished,2,invariant,I2,Linear,0.0,True,1.0,invariant | I2 | Linear,7606.156284305031
+Mercedes,8,1450,polished,3,invariant,I4smc,Cubic,0.7068297788746176,True,1.0,invariant | I4smc | Cubic,303.8724144715422
+Mercedes,8,1450,polished,4,invariant,I4f,Cubic,320.2512754552803,True,1.0,invariant | I4f | Cubic,0.6316535788287455
+Mercedes,8,1450,polished,5,invariant,I4s,Cubic,320.2512754552803,True,1.0,invariant | I4s | Cubic,0.6316535788287455
+Mercedes,8,1450,polished,6,invariant,I4el,Exp linear,0.010944760627468636,True,1.0,invariant | I4el | Exp linear,24321.824253057155
+Mercedes,8,1450,polished,7,invariant,I8fs,Linear,0.05844019571447625,True,1.0,invariant | I8fs | Linear,3372.559279574227
+Mercedes,8,1450,polished,8,strain,strain,E_θ·E_z,0.0,True,1.0,strain | strain | E_θ·E_z,719.8206881863291

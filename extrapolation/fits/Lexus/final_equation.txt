@@ -1,0 +1,91 @@
+FINAL EQUATION FOR Lexus
+============================================================
+
+Model: vein 4-fiber + I8 + Green-strain single-network CANN (v3 obj6)
+  objective      = direct normalized stress residuals
+  use_recruitment = True
+  energy_topology = single shared wx2 over invariant + strain candidates
+  strain_poly_n_terms = 7
+  strain_include_linear = True
+  strain_basis_scale = auto
+  deprecated use_poly / poly_trainable / poly_regularizer = True / True / 0.001
+  nonneg_weights  = True
+  circ_weight     = 3.5
+  i8fs_init       = 0.05
+  recruit_lb_min  = 0.9
+  recruit_lb_max  = 1.6
+  recruit_ub_max  = 1.9
+  helical_mode    = independent
+  helix_angle_init_deg = 35.0
+  helix_angle_min_deg  = 5.0
+  helix_angle_max_deg  = 85.0
+  train_fiber_angles   = True
+  reg / pen       = L1 / 1e-07
+  survive threshold (|normalized eff weight|) = 0.001
+
+============================================================
+SURVIVING SINGLE-NETWORK CANDIDATES
+============================================================
+  group      basis      term              idx        scale         w_sub         W_ANN      eff_norm       eff_raw
+  -----------------------------------------------------------------------------------------------------------------------
+  invariant  I4f        Cubic              20   1.0000e+00  1.289491e+00  1.027547e+00  1.325012e+00  1.325012e+00
+  invariant  I4el       Linear             28   1.0000e+00  3.898742e-01  3.898658e-01  1.519986e-01  1.519986e-01
+  invariant  I4el       Cubic              34   1.0000e+00  1.212736e+00  1.209034e+00  1.466238e+00  1.466238e+00
+  invariant  I4smc      xlog quadratic     40   1.0000e+00  2.663966e+00  2.369758e+00  6.312955e+00  6.312955e+00
+  invariant  I4smc      Cubic              41   1.0000e+00  1.718352e+00  1.638382e+00  2.815317e+00  2.815317e+00
+  invariant  I8fs       Linear             42   1.0000e+00  2.952253e-01  2.952246e-01  8.715776e-02  8.715776e-02
+  invariant  I8fs       Cubic              46   1.0000e+00  2.516302e-01  2.516302e-01  6.331775e-02  6.331775e-02
+  strain     strain     E_θ²               49   1.5273e+00  3.598433e-01  3.598180e-01  1.294781e-01  8.477432e-02
+  strain     strain     E_z⁴               55   7.4504e-02  2.769864e-01  2.769864e-01  7.672144e-02  1.029765e+00
+
+============================================================
+SURVIVING INVARIANT TERMS
+============================================================
+  I4f    Cubic            eff_norm= 1.325012e+00
+  I4el   Linear           eff_norm= 1.519986e-01
+  I4el   Cubic            eff_norm= 1.466238e+00
+  I4smc  xlog quadratic   eff_norm= 6.312955e+00
+  I4smc  Cubic            eff_norm= 2.815317e+00
+  I8fs   Linear           eff_norm= 8.715776e-02
+  I8fs   Cubic            eff_norm= 6.331775e-02
+
+============================================================
+SURVIVING GREEN-STRAIN TERMS
+============================================================
+  E_θ²             eff_norm= 1.294781e-01 eff_raw= 8.477432e-02 scale= 1.5273e+00
+  E_z⁴             eff_norm= 7.672144e-02 eff_raw= 1.029765e+00 scale= 7.4504e-02
+
+============================================================
+FIBER DIRECTION + DISPERSION
+============================================================
+  kappa_f      : 0.328716
+  kappa_s      : 0.333333
+  phi_f (deg)  : -80.858
+  phi_s (deg)  : 30.362
+  phi_el (deg) : 90.000
+  phi_smc (deg): 0.000
+
+============================================================
+FIBER RECRUITMENT (Beta slack-stretch)
+============================================================
+     f: lb=1.2957 ub=1.6229 alpha=4.4887 beta=4.4887 tau=0.0100
+     s: lb=1.2095 ub=1.7174 alpha=4.4887 beta=4.4887 tau=0.0127
+    el: lb=1.2783 ub=1.3838 alpha=4.4887 beta=4.4887 tau=0.0100
+   smc: lb=1.3855 ub=1.7816 alpha=4.4887 beta=4.4887 tau=0.0100
+
+============================================================
+FINAL EQUATION
+============================================================
+W_total = Psi_single(invariants, E_θ, E_z)
+
+  W_total = Σ_j (W_ANN[j] · w_j) · normalized_basis_j
+  For Green-strain terms: normalized_basis_j = raw_basis_j / scale_j.
+  All invariant and Green-strain candidates share one wx2 layer.
+
+Surviving invariant contributions:
+  I4f: Cubic=1.3250e+00
+  I4el: Linear=1.5200e-01, Cubic=1.4662e+00
+  I4smc: xlog quadratic=6.3130e+00, Cubic=2.8153e+00
+  I8fs: Linear=8.7158e-02, Cubic=6.3318e-02
+
+Surviving Green-strain basis: {E_θ², E_z⁴}

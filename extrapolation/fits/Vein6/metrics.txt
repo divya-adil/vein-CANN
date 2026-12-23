@@ -1,0 +1,112 @@
+============================================================
+MODEL PERFORMANCE METRICS
+============================================================
+
+OBJECTIVE:
+  direct normalized stress residuals: sigma_theta for PD, sigma_z for FL
+
+HYPERPARAMETERS:
+  allow_fl_only: off
+  allow_pd_only: off
+  batch_size: 32
+  circ_weight: 3.5
+  clean_data_root: /Users/divya/VeinCANN/Marisa_vein_samples/Preprocessed/Gus
+  curve_offset_l2: 0.0005
+  curve_offset_max: 0.3
+  curve_weighting: equal
+  early_stop_patience: 1000
+  epochs: 6200
+  epochs_phase1: 1500
+  epochs_phase2: 3000
+  epochs_refit: 1000
+  equation_thresh: 1e-07
+  filename: Vein6
+  finetune: off
+  fl_train_protocols: ['p10', 'p60', 'p100', 'p140']
+  folder_name: None
+  freeze_pretrained: off
+  helical_mode: independent
+  helix_angle_init_deg: 35.0
+  helix_angle_max_deg: 85.0
+  helix_angle_min_deg: 5.0
+  i8fs_init: 0.1
+  init_from: None
+  init_sharpness: 5.0
+  init_threshold: 1.2
+  input_mode: excel
+  log_loss_weight: 0.5
+  log_stress_scale: 1.0
+  lr: 0.01
+  lr_decay: 0.2
+  lr_min: 1e-05
+  lr_patience: 200
+  lr_schedule: plateau
+  n_restarts: 5
+  no_train: False
+  nonneg_weights: True
+  objective: stress
+  path_root: Fitted_results/Saphenous_vein
+  pd_train_protocols: ['invivo-5%', 'invivo', 'invivo+5%']
+  pen: 1e-05
+  per_curve_recruit: on
+  poly_include_linear: True
+  poly_n_terms: 7
+  poly_regularizer: 0.001
+  poly_trainable: True
+  prune_threshold: 0.001
+  recruit_dist: lognormal
+  recruit_lb_max: 1.6
+  recruit_lb_min: 0.9
+  recruit_preset: medium
+  recruit_shift: on
+  recruit_ub_max: 1.9
+  reg: L1
+  report_label: Vein 6
+  robust: huber
+  robust_delta: 0.5
+  sample_file: Input_data/Saphenous_vein/unloading_data_vein6.xlsx
+  seed: 125
+  shift_mode: inverse
+  strain_basis_scale: auto
+  strain_scale_floor: 1e-06
+  tail_stress_frac: 0.0
+  tail_weight: 0.0
+  tail_width: 0.05
+  theta_tail_gain: 2.0
+  theta_tail_power: 4.0
+  theta_tail_stretch: 0.0
+  theta_tail_stretch_v4: 1.4
+  train_fiber_angles: True
+  training_mode: normal
+  use_poly: True
+  use_recruitment: True
+  verbose: 1
+  z_tail_gain: 1.5
+  z_tail_power: 4.0
+  z_tail_stretch: 0.0
+  z_tail_stretch_v4: 1.4
+
+TRAINING PROTOCOLS:
+  PD: ['invivo-5%', 'invivo', 'invivo+5%']
+  FL: ['p10', 'p60', 'p100', 'p140']
+
+TRAINING SET:
+------------------------------------------------------------
+Circumferential R²:   0.853123
+Circumferential RMSE: 5.531142 kPa
+Axial R²:             0.863963
+Axial RMSE:           5.187114 kPa
+Overall R² (pooled):  0.861423
+Overall RMSE:         5.392322 kPa
+
+============================================================
+AIC / BIC (training set):
+------------------------------------------------------------
+  Effective k:            66
+    active candidates:    6 (thresh 1e-07)
+    recruitment params:   28 (dist=lognormal)
+    dispersion / angles:  4
+    per-curve offsets:    28
+  Pooled (PD+FL):  n=1459, AIC=5048.7601, BIC=5397.6035
+  PD branch:       n=859, RSS=26279.8, AIC=3070.4576, BIC=3384.3383
+  FL branch:       n=600, RSS=16143.7, AIC=2107.4129, BIC=2397.6103

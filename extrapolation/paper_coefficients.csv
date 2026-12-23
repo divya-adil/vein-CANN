@@ -1,0 +1,10 @@
+table_label,vein,c1,c2,c_th,c_d,c_z,c_d1d2,c_thz
+IVC1,IVC,0,0,58633.5,17.75,0.18,0.15,0.099
+IVC2,IVC,0,0,15.04,4812.05,0.060,0.091,0.047
+IVC3,IVC,0,0,0.71,320.25,0.011,0.058,0
+jugular1,Jugular,0,0,35,0.024,0.0046,0.042,0
+jugular2,Jugular,0,0.0052,5.34,45.89,0,0,0
+jugular3,Jugular,0,0,18.10,50.52,0.044,0.012,0.14
+saphaneous1,Saphenous,0,0,4732.73,3.080,0.055,0,0.17
+saphaneous2,Saphenous,0,0,0.036,0.086,0.013,0,0
+saphaneous3,Saphenous,0.011,0,4.14,1.04e7,2.03e-6,0.038,0

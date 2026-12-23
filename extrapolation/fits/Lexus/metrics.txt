@@ -1,0 +1,112 @@
+============================================================
+MODEL PERFORMANCE METRICS
+============================================================
+
+OBJECTIVE:
+  direct normalized stress residuals: sigma_theta for PD, sigma_z for FL
+
+HYPERPARAMETERS:
+  allow_fl_only: off
+  allow_pd_only: off
+  batch_size: 32
+  circ_weight: 3.5
+  clean_data_root: Input_data/Inferior_vena_cava/IVC_Lexus
+  curve_offset_l2: 0.0005
+  curve_offset_max: 0.3
+  curve_weighting: equal
+  early_stop_patience: 1000
+  epochs: 1000
+  epochs_phase1: 1500
+  epochs_phase2: 3500
+  epochs_refit: 1200
+  equation_thresh: 0.001
+  filename: Lexus_v4_robust_lowreg_reproduced
+  finetune: off
+  fl_train_protocols: ['p10', 'p60', 'p100', 'p140']
+  folder_name: None
+  freeze_pretrained: off
+  helical_mode: independent
+  helix_angle_init_deg: 35.0
+  helix_angle_max_deg: 85.0
+  helix_angle_min_deg: 5.0
+  i8fs_init: 0.05
+  init_from: None
+  init_sharpness: 5.0
+  init_threshold: 1.2
+  input_mode: clean_csv
+  log_loss_weight: 0.5
+  log_stress_scale: 1.0
+  lr: 0.01
+  lr_decay: 0.2
+  lr_min: 1e-05
+  lr_patience: 200
+  lr_schedule: plateau
+  n_restarts: 5
+  no_train: False
+  nonneg_weights: True
+  objective: stress
+  path_root: Fitted_results/Inferior_vena_cava
+  pd_train_protocols: ['invivo-5%', 'invivo', 'invivo+5%']
+  pen: 1e-07
+  per_curve_recruit: on
+  poly_include_linear: True
+  poly_n_terms: 7
+  poly_regularizer: 0.001
+  poly_trainable: True
+  prune_threshold: 1e-07
+  recruit_dist: lognormal
+  recruit_lb_max: 1.6
+  recruit_lb_min: 0.9
+  recruit_preset: medium
+  recruit_shift: on
+  recruit_ub_max: 1.9
+  reg: L1
+  report_label: Lexus
+  robust: huber
+  robust_delta: 0.5
+  sample_file: /Users/divya/VeinCANN/Marisa_vein_samples/Sheep_vein_mat_cleaned/unloading_data_Lexus_cleaned.xlsx
+  seed: 125
+  shift_mode: inverse
+  strain_basis_scale: auto
+  strain_scale_floor: 1e-06
+  tail_stress_frac: 0.0
+  tail_weight: 0.0
+  tail_width: 0.05
+  theta_tail_gain: 2.5
+  theta_tail_power: 4.0
+  theta_tail_stretch: 0.0
+  theta_tail_stretch_v4: 1.4
+  train_fiber_angles: True
+  training_mode: curriculum_prune_refit
+  use_poly: True
+  use_recruitment: True
+  verbose: 1
+  z_tail_gain: 1.5
+  z_tail_power: 4.0
+  z_tail_stretch: 0.0
+  z_tail_stretch_v4: 1.3
+
+TRAINING PROTOCOLS:
+  PD: ['Lexus_pd100', 'Lexus_pd105', 'Lexus_pd95']
+  FL: ['Lexus_fl10', 'Lexus_fl100', 'Lexus_fl140', 'Lexus_fl60']
+
+TRAINING SET:
+------------------------------------------------------------
+Circumferential R²:   0.938540
+Circumferential RMSE: 4.056926 kPa
+Axial R²:             0.987660
+Axial RMSE:           0.929238 kPa
+Overall R² (pooled):  0.945149
+Overall RMSE:         3.365581 kPa
+
+============================================================
+AIC / BIC (training set):
+------------------------------------------------------------
+  Effective k:            69
+    active candidates:    9 (thresh 0.001)
+    recruitment params:   28 (dist=lognormal)
+    dispersion / angles:  4
+    per-curve offsets:    28
+  Pooled (PD+FL):  n=2954, AIC=7307.9519, BIC=7721.3251
+  PD branch:       n=1982, RSS=32621, AIC=5689.2872, BIC=6075.1256
+  FL branch:       n=972, RSS=839.306, AIC=-4.6705, BIC=332.0050

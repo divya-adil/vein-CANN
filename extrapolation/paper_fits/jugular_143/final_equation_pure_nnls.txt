@@ -1,0 +1,48 @@
+# Pure-NumPy NNLS refit for jugular_143, k=8
+# regression = weighted NNLS
+# coefficient_nonnegative = True
+# no_neural_network_used = True
+# no_tensorflow_used = True
+# circ_weight = 1.5
+# derivative_mode = analytic
+# lhs_samples = 4096
+# lhs_selected_candidate = 1749 (polished)
+# lhs_objective = combined_RMSE
+# Recruitment, dispersion, fiber angles, and per-curve offsets are
+# fixed at the selected candidate values. Candidate 0 is the
+# animal-specific trained value parsed from learned_recruitment.csv,
+# learned_curve_offsets.csv, and trained_weights.txt.
+
+W_jugular_143_k8(lambda_theta, lambda_z) =
+      +0.000000e+00 * psi[invariant, I1, Linear]
+    + +0.000000e+00 * psi[invariant, I2, Linear]
+    + +1.810428e+01 * psi[invariant, I4smc, Cubic]
+    + +5.051527e+01 * psi[invariant, I4f, Cubic]
+    + +5.051527e+01 * psi[invariant, I4s, Cubic]
+    + +4.363995e-02 * psi[invariant, I4el, Exp linear]
+    + +1.178854e-02 * psi[invariant, I8fs, Linear]
+    + +1.397049e-01 * psi[strain, strain, E_θ·E_z]
+
+# Fixed recruitment parameters (per family):
+#   f: lambda_lb=1.3772 lambda_ub=1.3782 alpha=4.87613 beta=2.1512 tau=0.00301964 dist=beta shift=off
+#   s: lambda_lb=1.3772 lambda_ub=1.3782 alpha=4.87613 beta=2.1512 tau=0.00301964 dist=beta shift=off
+#   el: lambda_lb=1.13051 lambda_ub=2.25767 alpha=5.14635 beta=0.28847 tau=0.0111654 dist=beta shift=off
+#   smc: lambda_lb=0.861401 lambda_ub=2.01001 alpha=3.185 beta=1.22826 tau=0.00314344 dist=beta shift=off
+# Fixed dispersion: kappa_f=0.127804  kappa_s=0.127804
+# Fixed angles (deg): phi_f=-29.030  phi_s=29.030  phi_el=99.161  phi_smc=0.193
+
+# Metrics:
+#   RMSE_theta = 5.85836
+#   RMSE_z = 1.48379
+#   R2_theta = 0.850028
+#   R2_z = 0.951593
+#   R2_overall = 0.917435
+#   R2_weighted = 0.909957
+#   combined_RMSE = 3.95974
+#   weighted_RMSE = 4.34884
+#   RSS = 38822.6
+#   weighted_RSS = 56652
+#   AIC = 6828.84
+#   BIC = 6869.54
+#   condition_number = 6.01093e+18
+#   matrix_rank      = 7

@@ -1,0 +1,9 @@
+animal,k,lhs_candidate,lhs_kind,selected_rank,group,inv,term,coefficient,coefficient_nonnegative,scale,term_key,column_norm
+IVC_Lexus,8,1888,polished,1,invariant,I1,Linear,0.0,True,1.0,invariant | I1 | Linear,5344.260892265114
+IVC_Lexus,8,1888,polished,2,invariant,I2,Linear,0.0,True,1.0,invariant | I2 | Linear,11765.200386649823
+IVC_Lexus,8,1888,polished,3,invariant,I4smc,Cubic,15.042284092515839,True,1.0,invariant | I4smc | Cubic,27.473229022308967
+IVC_Lexus,8,1888,polished,4,invariant,I4f,Cubic,4812.047802286884,True,1.0,invariant | I4f | Cubic,0.059340129002749896
+IVC_Lexus,8,1888,polished,5,invariant,I4s,Cubic,4812.047802286884,True,1.0,invariant | I4s | Cubic,0.059340129002749896
+IVC_Lexus,8,1888,polished,6,invariant,I4el,Exp linear,0.05984523262479255,True,1.0,invariant | I4el | Exp linear,9663.88281612218
+IVC_Lexus,8,1888,polished,7,invariant,I8fs,Linear,0.09138144593437267,True,1.0,invariant | I8fs | Linear,5596.3617130296725
+IVC_Lexus,8,1888,polished,8,strain,strain,E_θ·E_z,0.04736368050563377,True,1.0,strain | strain | E_θ·E_z,1357.5542363623426
