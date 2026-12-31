@@ -1,27 +1,29 @@
-"""Shared pieces for the extrapolation check of the published reduced vein SEF.
+"""Shared pieces for the extrapolation check of the reduced vein SEF (Eq. 24).
 
-The published fits (manuscript Table S4) come from
-github.com/msbazzi/Vein-cann-sedf-sensitivity, folder
-pure_nnls_results/ALL_VEINS_v2_8T_plaincubic_tied_d1d2_multistart/best_by_animal
-(copied to paper_fits/). They were produced by
-scripts/pure_sedf_nnls_refit_per_animal_fung.py (copied to vendor/). Stresses
-here are computed with that script's own functions, mirroring its design step
-(`_eval_candidate`) exactly, so the coefficients and nonlinear parameters are
-used as fitted. `validate_reproduction.py` checks this against the saved
-predictions.
+The fits are the --stress_mode cauchy refits of Eq. 24 for the nine native
+veins (~/VeinCANN/Fitted_results/<sample>/.../reduced_model_cauchy_eval/eq24,
+copied to cauchy_fits/; sources in cauchy_fits/SOURCE.txt). They were made with
+vein-CANN's 4. Evaluation/pure_sedf_nnls_refit_per_animal_fung.py on branch
+cauchy-stress (copied to vendor/). Stresses here use that script's own
+functions (cauchy_design), mirroring its design step exactly, so the
+coefficients and nonlinear parameters are used as fitted.
+`validate_reproduction.py` checks this against each fit's saved predictions.
 
 As fitted, the model is
 
-    Psi = c1 (I1-3) + c2 (I2-3)
-        + c_d [ (I4d1^rec - 1)^3 + (I4d2^rec - 1)^3 ]        diagonal pair, tied
-        + c_th (I4th^rec - 1)^3                              circumferential ("smc")
-        + c_z  [exp(w2 (I4z - 1)) - 1]                       axial ("el"), not recruited
-        + c_d1d2 I8d1d2                                      LINEAR in I8
-        + c_thz E_th E_z
+    W [kPa] = c1 (I1-3) + c2 (I2-3)
+            + 2 c_d [ (I4d1^rec - 1)^3 + (I4d2^rec - 1)^3 ]   diagonal pair, tied (see term_columns)
+            + c_th (I4th^rec - 1)^3                           circumferential ("smc")
+            + c_z  [exp(w2 (I4z - 1)) - 1]                    axial ("el"), not recruited
+            + c_d1d2 [exp(w2 I8d1d2) - 1]                     fiber coupling
+            + c_thz E_th E_z
 
-and model stresses are sigma_theta = theta_max * sum_j c_j A_theta_j and
-sigma_z = z_max * sum_j c_j A_z_j, where theta_max / z_max are the largest
-measured PD / FL stresses (`stress_scale` in each fit's JSON).
+with thin-wall Cauchy stresses sigma_a = lambda_a dW/dlambda_a (a = theta, z),
+lambda_r = 1/(lambda_theta lambda_z). The coefficients are in kPa; there is no
+per-direction stress scale (stress_scale = 1 in every fit's JSON).
+
+The earlier analysis of the published Table S4 fits (legacy 2 dW/dC stress
+scaled by the maximum measured stresses) is kept in legacy/ for reference.
 """
 
 from __future__ import annotations
@@ -35,9 +37,9 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
-PAPER_FITS = ROOT / "paper_fits"
+PAPER_FITS = ROOT / "cauchy_fits"
 RESULTS = ROOT / "results"
-SOLVER_PATH = ROOT / "vendor" / "paper_solver_pure_sedf_nnls_refit_per_animal_fung.py"
+SOLVER_PATH = ROOT / "vendor" / "cauchy_solver_pure_sedf_nnls_refit_per_animal_fung.py"
 
 MMHG_TO_KPA = 0.133322
 
@@ -63,6 +65,7 @@ TERM_NAMES = {
     "invariant | I4s | Cubic": "c_d (d2)",
     "invariant | I4el | Exp linear": "c_z",
     "invariant | I8fs | Linear": "c_d1d2",
+    "invariant | I8fs | Exp linear": "c_d1d2",
     "strain | strain | E_θ·E_z": "c_thz",
 }
 # Grouping for contributions: the two diagonal columns are one term (c_d).
@@ -76,7 +79,7 @@ TERM_LABELS = {
     "c_d": r"$c_d$: diagonal, cubic (recruited)",
     "c_th": r"$c_\theta$: circumferential, cubic (recruited)",
     "c_z": r"$c_z$: axial, exponential",
-    "c_d1d2": r"$c_{d1d2}$: fiber coupling $I_8$",
+    "c_d1d2": r"$c_{d1d2}$: fiber coupling $I_8$ (exponential)",
     "c_thz": r"$c_{\theta z}$: direction coupling $E_\theta E_z$",
 }
 CUBIC_GROUPS = ("c_d", "c_th")
@@ -139,9 +142,16 @@ def load_data(name: str) -> pd.DataFrame:
     return df
 
 
-def term_columns(fit: dict, lam_theta, lam_z, branch_flag, curve_ids):
-    """Unscaled stress columns (N x n_terms) for sigma_theta and sigma_z, computed
-    exactly as the paper solver's _eval_candidate does. branch_flag 0 = PD."""
+def term_columns(fit: dict, lam_theta, lam_z, branch_flag, curve_ids, pair_once: bool = False):
+    """Cauchy stress columns (N x n_terms) for sigma_theta and sigma_z, computed as
+    the refit's _cauchy_A does (lambda_a dpsi_j/dlambda_a by central differences).
+    branch_flag 0 = PD branch, 1 = FL branch (recruitment shift; IVC3 only).
+
+    With paired diagonals both d1 and d2 rows carry the I4diag_pair column (both
+    families) and share one coefficient, so the fitted stress contains
+    2 c_d [(I4d1-1)^3 + (I4d2-1)^3]: the effective Eq. 24 coefficient is twice the
+    reported c_d. This reproduces the refit's saved predictions exactly (default).
+    pair_once=True keeps the column on the d1 row only (c_d applied once)."""
     S = SOLVER
     lt = np.asarray(lam_theta, dtype=np.float64)
     lz = np.asarray(lam_z, dtype=np.float64)
@@ -150,36 +160,17 @@ def term_columns(fit: dict, lam_theta, lam_z, branch_flag, curve_ids):
     params = fit["params"].clone()
     if fit["pair_diagonal"]:
         S.enforce_paired_diagonal_families(params)
-
-    kin = S.kinematics(lt, lz)
-    rfi = S.raw_fiber_invariants(lt, lz, params)
-    rec = {}
-    for raw_key, fam, inv_key in (("I4f_raw", "f", "I4f"), ("I4s_raw", "s", "I4s"),
-                                  ("I4el_raw", "el", "I4el"), ("I4smc_raw", "smc", "I4smc")):
-        if fam in fit["no_recruit"]:
-            rec[inv_key] = rfi[raw_key]
-        else:
-            rec[inv_key] = S.recruited_invariant(rfi[raw_key], params, fam, lt, lz, bf, cids)
-
-    n = lt.size
-    A_t = np.zeros((n, len(fit["selected"])))
-    A_z = np.zeros((n, len(fit["selected"])))
-    for j, row in fit["selected"].iterrows():
+    terms = []
+    for _, row in fit["selected"].iterrows():
         inv_j = str(row["inv"])
         w2 = float(params.exp_coeff.get(inv_j, 1.0)) if str(row["group"]).lower() == "invariant" else 1.0
-        inv_for_stress = "I4diag_pair" if fit["pair_diagonal"] and inv_j in S.I4_DIAGONAL_PAIR else inv_j
-        # The solver evaluates PD rows from the first block and FL rows from the
-        # second; passing the same points twice gives both components here.
-        col_t, col_z = S.stress_column_for_term(
-            row["group"], inv_for_stress, row["term"], float(row["scale"]),
-            kin, rfi, rec, kin, rfi, rec, derivative_mode="analytic", w2=w2,
-        )
-        A_t[:, j] = col_t
-        A_z[:, j] = col_z
-    # The I4diag_pair column already contains BOTH diagonal families, and the two
-    # rows share one coefficient, so keep it on the d1 row only (c_d applied once,
-    # as in Eq. 24 and in the solver's saved predictions).
-    if fit["pair_diagonal"]:
+        terms.append(dict(group=str(row["group"]),
+                          inv="I4diag_pair" if fit["pair_diagonal"] and inv_j in S.I4_DIAGONAL_PAIR else inv_j,
+                          term=str(row["term"]), scale=float(row["scale"]), w2=w2))
+    nr = frozenset(fit["no_recruit"])
+    A_t = S.cauchy_design(terms, params, lt, lz, "theta", bf, cids, nr)
+    A_z = S.cauchy_design(terms, params, lt, lz, "z", bf, cids, nr)
+    if fit["pair_diagonal"] and pair_once:
         pair_rows = [j for j, inv in enumerate(fit["selected"]["inv"]) if inv in S.I4_DIAGONAL_PAIR]
         for j in pair_rows[1:]:
             A_t[:, j] = 0.0
@@ -187,9 +178,9 @@ def term_columns(fit: dict, lam_theta, lam_z, branch_flag, curve_ids):
     return A_t, A_z
 
 
-def model_stresses(fit: dict, lam_theta, lam_z, branch_flag, curve_ids):
-    """Per-term stress contributions in kPa, with the fit's stress_scale applied."""
-    A_t, A_z = term_columns(fit, lam_theta, lam_z, branch_flag, curve_ids)
+def model_stresses(fit: dict, lam_theta, lam_z, branch_flag, curve_ids, pair_once: bool = False):
+    """Per-term Cauchy stress contributions in kPa (stress_scale is 1 in Cauchy mode)."""
+    A_t, A_z = term_columns(fit, lam_theta, lam_z, branch_flag, curve_ids, pair_once)
     sig_t_terms = A_t * fit["coef"] * fit["theta_max"]
     sig_z_terms = A_z * fit["coef"] * fit["z_max"]
     return sig_t_terms, sig_z_terms
@@ -226,6 +217,32 @@ def loaded_geometry(lam_theta, lam_z, geom: dict):
     h = geom["H_mm"] / (lam_theta * lam_z)
     r_mid = geom["R_mid_mm"] * lam_theta
     return h, r_mid - 0.5 * h, r_mid + 0.5 * h
+
+
+# specimen -> (data folder, file prefix) of the per-curve CSVs under data/
+CURVE_FILES = {
+    "IVC_Dodge": ("Inferior_vena_cava/IVC_Dodge", "Dodge"),
+    "IVC_Lexus": ("Inferior_vena_cava/IVC_Lexus", "Lexus"),
+    "Mercedes": ("Inferior_vena_cava/IVC_Mercedes_raw", "Mercedes"),
+    "jugular_106": ("Jugular_vein/jugular_106", "106"),
+    "jugular_142": ("Jugular_vein/jugular_142", "142"),
+    "jugular_143": ("Jugular_vein/jugular_143", "143"),
+    "saphaneous1": ("Saphenous_vein/saphaneous1", "saphaneous1"),
+    "saphaneous4": ("Saphenous_vein/saphaneous4", "saphaneous4"),
+    "saphaneous6": ("Saphenous_vein/saphaneous6", "saphaneous6"),
+}
+
+
+def fl_curve_csv(name: str, curve_id: str) -> Path | None:
+    """Per-curve CSV of a force-length test. Fits label these 'Dodge_fl10', 'fl10' or
+    'p10' (the number is the protocol label, not the pressure)."""
+    import re
+    m = re.search(r"(?:fl|p)(\d+)$", str(curve_id).lower())
+    if not m:
+        return None
+    folder, prefix = CURVE_FILES[name]
+    path = DATA / folder / f"{prefix}_fl{m.group(1)}.csv"
+    return path if path.exists() else None
 
 
 def pd_curve_role(curve_id: str) -> str | None:

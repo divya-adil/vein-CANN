@@ -1,0 +1,9 @@
+animal,k,lhs_candidate,lhs_kind,selected_rank,group,inv,term,coefficient,coefficient_nonnegative,scale,term_key,column_norm
+Lexus,8,117,polished,1,invariant,I1,Linear,0.0,True,1.0,invariant | I1 | Linear,390.9227488615584
+Lexus,8,117,polished,2,invariant,I2,Linear,0.9630229361791154,True,1.0,invariant | I2 | Linear,726.1045750764271
+Lexus,8,117,polished,3,invariant,I4f,Cubic,261.23412653644334,True,1.0,invariant | I4f | Cubic,1.1542533950730154
+Lexus,8,117,polished,4,invariant,I4s,Cubic,261.23412653644334,True,1.0,invariant | I4s | Cubic,1.1542533950730154
+Lexus,8,117,polished,5,invariant,I4smc,Cubic,3947531.658585051,True,1.0,invariant | I4smc | Cubic,0.00016987345961541684
+Lexus,8,117,polished,6,invariant,I4el,Exp linear,2.5151070030067135,True,1.0,invariant | I4el | Exp linear,175.31568634603425
+Lexus,8,117,polished,7,invariant,I8fs,Exp linear,8.962302036116057,True,1.0,invariant | I8fs | Exp linear,33.3033282342011
+Lexus,8,117,polished,8,strain,strain,E_θ·E_z,1.2223841464208698,True,1.0,strain | strain | E_θ·E_z,93.80595784195572

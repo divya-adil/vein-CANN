@@ -1,0 +1,9 @@
+animal,k,lhs_candidate,lhs_kind,selected_rank,group,inv,term,coefficient,coefficient_nonnegative,scale,term_key,column_norm
+Dodge,8,86,polished,1,invariant,I1,Linear,0.0,True,1.0,invariant | I1 | Linear,199.4784355596569
+Dodge,8,86,polished,2,invariant,I2,Linear,0.11798132079749199,True,1.0,invariant | I2 | Linear,405.3053560337527
+Dodge,8,86,polished,3,invariant,I4f,Cubic,5050.022452904433,True,1.0,invariant | I4f | Cubic,0.0436667107085746
+Dodge,8,86,polished,4,invariant,I4s,Cubic,5050.022452904433,True,1.0,invariant | I4s | Cubic,0.0436667107085746
+Dodge,8,86,polished,5,invariant,I4smc,Cubic,0.0,True,1.0,invariant | I4smc | Cubic,1.2271693355419003e-33
+Dodge,8,86,polished,6,invariant,I4el,Exp linear,1.8929135982955079,True,1.0,invariant | I4el | Exp linear,419.20200075905274
+Dodge,8,86,polished,7,invariant,I8fs,Exp linear,0.09164819202408078,True,1.0,invariant | I8fs | Exp linear,5372.612731653721
+Dodge,8,86,polished,8,strain,strain,E_θ·E_z,4.4598623243639315,True,1.0,strain | strain | E_θ·E_z,60.54632975103296

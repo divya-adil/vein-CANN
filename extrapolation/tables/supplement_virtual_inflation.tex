@@ -1,25 +1,15 @@
 % Requires: \usepackage{graphicx}
-% Figure files: copy from extrapolation/results/figures/ into figures/ (or adjust the paths).
+% Figures: copy results/figures/extrap_fits_{ivc,jugular,saphenous}.pdf into figures/ (or adjust the paths).
+% Numbers: Cauchy Eq. 24 fits (results/inflation/criteria_summary.csv, results/SUMMARY.md).
 
 \subsection*{Virtual inflation beyond the tested pressure range}
 \label{sec:virtual_inflation}
 
-To assess whether the reduced SEF, and in particular its cubic recruitment terms and coupling terms, produces physically reasonable stress growth beyond the tested range of 30~mmHg, we performed a virtual inflation experiment on all nine native veins. We used the fitted linear parameters in Table~\ref{tab:plaincubic_tied_d1d2_parameters} and the nonlinear parameters in Table~\ref{tab:plaincubic_tied_d1d2_nonlinear} without modification; recomputing the stresses at the experimental data points reproduced the fitted model predictions exactly.
+To assess whether the reduced SEF, and in particular its cubic recruitment terms and coupling terms, produces physically reasonable stress growth beyond the tested range of 30~mmHg, we performed a virtual inflation experiment on all nine native veins. We used the fitted linear parameters in Table~\ref{tab:eq24_cauchy_parameters} and the nonlinear parameters in Table~\ref{tab:eq24_cauchy_nonlinear}. We used the same thin-walled idealised cylinder assumption for the vein samples as before to compute the pressure corresponding to incrementally prescribed circumferential stretches. Inflation was continued until $P = 200$~mmHg. Beyond the largest circumferential stretch reached in the experiments, we checked that (i) the pressure increased monotonically with diameter, (ii) the circumferential tangent stiffness $d\sigma_\theta/d\lambda_\theta$ remained positive and increased with pressure, and (iii) the axial stress $\sigma_z$ remained tensile. We also tracked the contribution of each term of the SEF to $\sigma_\theta$ and $\sigma_z$. The analysis was repeated with the axial stretch increased and decreased by 5\%. In addition, we computed the axial response at prescribed pressures of 60, 100, and 200~mmHg over the axial stretch range of the force--length tests.
 
-Each vein was idealized as a thin-walled cylinder with its measured unloaded mid-wall radius $R$ and wall thickness $H$. The axial stretch $\lambda_z$ was held at the in vivo value of the corresponding experiment, and the circumferential stretch $\lambda_\theta$ was increased incrementally. Assuming incompressibility, the loaded wall thickness and inner radius are
-\begin{equation}
-h = \frac{H}{\lambda_\theta \lambda_z}, \qquad
-r_i = R\,\lambda_\theta - \frac{h}{2},
-\end{equation}
-and the transmural pressure follows from equilibrium,
-\begin{equation}
-P = \frac{\sigma_\theta\, h}{r_i},
-\end{equation}
-where $\sigma_\theta$ is the circumferential stress predicted by the fitted model. Inflation was continued until $P = 200$~mmHg. Beyond the largest circumferential stretch reached in the experiments, we checked that (i) the pressure increased monotonically with diameter, (ii) the circumferential tangent stiffness $d\sigma_\theta/d\lambda_\theta$ remained positive and increased with pressure, and (iii) the axial stress $\sigma_z$ remained tensile. We also tracked the contribution of each term of the SEF to $\sigma_\theta$ and $\sigma_z$. The analysis was repeated with the axial stretch increased and decreased by 5\%.
+All nine veins satisfied these criteria for all three axial stretches. The model pressure at the largest tested stretch was 20--32~mmHg at the in vivo axial stretch, consistent with the experimental limit. Beyond this point, all veins showed a progressively stiffening pressure--diameter response (Figures~\ref{fig:extrap_fits_ivc}--\ref{fig:extrap_fits_saphenous}, Table~\ref{tab:virtual_inflation}), with the circumferential tangent stiffness increasing by a factor of 4--14 between 30 and 200~mmHg (43 for saphenous vein II). The cubic recruitment terms ($c_\theta$ and $c_d$) carried 40--73\% of the circumferential stress at 30~mmHg and 85--96\% at 200~mmHg; their growth produced smooth stiffening without unbounded stress increase over the investigated range. The coupling terms contributed up to 48\% of $\sigma_\theta$ at 30~mmHg, but their share decreased with pressure in all veins except jugular vein III, where it remained at about 13\%, and was at most 13\% at 200~mmHg. The fiber coupling term $c_{d1d2}$ reduced the axial stress in eight veins. At the in vivo axial stretch and $\pm$5\%, the total axial stress remained tensile in all cases (at least 3.7~kPa). However, at axial stretches well below the in vivo value ($\lambda_z \le 1.16$) and pressures of 100~mmHg or more (marginally already at 30~mmHg in jugular vein III), the predicted axial stress became compressive in jugular vein III and saphenous vein I, driven by the fiber coupling term.
 
-All nine veins satisfied these criteria for all three axial stretches. The model pressure at the largest tested stretch was 22--35~mmHg, consistent with the experimental limit. Beyond this point, all veins showed a progressively stiffening pressure--diameter response (Figure~\ref{fig:virtual_inflation_pd}, Table~\ref{tab:virtual_inflation}), with the circumferential tangent stiffness increasing by a factor of 3.3--13.6 between 30 and 200~mmHg (Figure~\ref{fig:virtual_inflation_stiffness}). The cubic recruitment terms ($c_\theta$ and $c_d$) carried 75--100\% of the circumferential stress at 30~mmHg and 96--100\% at 200~mmHg (Figure~\ref{fig:virtual_inflation_terms}); their growth produced smooth stiffening without unbounded stress increase over the investigated range. The coupling terms remained small: together they contributed at most 4\% of $\sigma_\theta$ at 200~mmHg and never reduced it. The linear $I_8$ term reduced the axial stress, by up to 71\% in IVC1, but the total axial stress remained tensile in all cases. Saphenous2 was an exception to the strong stiffening seen in the other veins: its diameter increased to approximately three times the unloaded value at 200~mmHg, reflecting the small magnitude of its fitted parameters and the limited constraint the data place on its high-pressure response.
-
-These results indicate that the reduced SEF extrapolates in a physically plausible manner up to 200~mmHg. The analysis is limited by the thin-walled idealization, which neglects transmural stress gradients, residual stress, and active smooth muscle tone, and it evaluates only the inflation path rather than general material stability. In addition, the wall thickness of the jugular veins was recorded as a nominal value of 1~mm, so the absolute pressures for these samples are approximate.
+These results indicate that the reduced SEF extrapolates in a physically plausible manner up to 200~mmHg near the in vivo axial stretch, although the cubic terms dominate the response. However, we do not have the experimental data to validate whether the reduced SEF that we propose is valid in this loading regime.
 
 \begin{table}[htbp]
 \centering
@@ -31,36 +21,36 @@ These results indicate that the reduced SEF extrapolates in a physically plausib
  & \multicolumn{3}{c}{$\lambda_\theta$ [-]} & \multicolumn{3}{c}{OD [mm]} \\
 Sample & data limit & 100 mmHg & 200 mmHg & unloaded & 100 mmHg & 200 mmHg \\
 \hline
-IVC1        & 1.22 & 1.31 & 1.34 & 11.9 & 14.5 & 14.8 \\
-IVC2        & 1.85 & 1.96 & 2.05 &  9.9 & 17.1 & 17.8 \\
-IVC3        & 1.12 & 1.14 & 1.15 & 12.8 & 13.8 & 14.0 \\
-jugular1    & 2.02 & 2.29 & 2.56 &  7.6 & 15.6 & 17.3 \\
-jugular2    & 1.76 & 1.96 & 2.14 &  7.4 & 12.9 & 14.0 \\
-jugular3    & 1.58 & 1.64 & 1.69 &  9.4 & 14.2 & 14.6 \\
-saphaneous1 & 1.15 & 1.27 & 1.34 &  4.8 &  5.7 &  6.0 \\
-saphaneous2 & 1.45 & 2.44 & 3.38 &  4.5 &  9.9 & 13.6 \\
-saphaneous3 & 1.60 & 1.82 & 1.90 &  4.2 &  6.8 &  7.1 \\
+Saphenous Vein I         & 1.15 & 1.23 & 1.26 &  4.8 &  5.6 &  5.7 \\
+Saphenous Vein II        & 1.45 & 1.52 & 1.54 &  4.5 &  6.3 &  6.4 \\
+Saphenous Vein III       & 1.60 & 1.82 & 1.95 &  4.2 &  6.8 &  7.2 \\
+Inferior Vena Cava I     & 1.22 & 1.29 & 1.32 & 11.9 & 14.2 & 14.5 \\
+Inferior Vena Cava II    & 1.85 & 1.95 & 2.04 &  9.9 & 17.0 & 17.7 \\
+Inferior Vena Cava III   & 1.12 & 1.14 & 1.15 & 12.8 & 13.9 & 14.0 \\
+Jugular Vein I           & 2.02 & 2.20 & 2.32 &  7.6 & 15.0 & 15.7 \\
+Jugular Vein II          & 1.76 & 1.82 & 1.87 &  7.4 & 12.1 & 12.3 \\
+Jugular Vein III         & 1.58 & 1.67 & 1.74 &  9.4 & 14.5 & 15.1 \\
 \hline
 \end{tabular}
 \end{table}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{figures/pressure_diameter.pdf}
-\caption{Virtual inflation of the nine native veins to 200~mmHg at the in vivo axial stretch. Solid lines show the pressure--outer diameter response predicted by the fitted model; black dots show the measured data; the shaded region marks the tested pressure range. Dashed horizontal lines mark 100 and 140~mmHg.}
-\label{fig:virtual_inflation_pd}
+\includegraphics[width=\textwidth]{figures/extrap_fits_ivc.pdf}
+\caption{Fitted and extrapolated responses of the IVC samples. Left: circumferential stress versus circumferential stretch for the pressure--diameter tests at 95\%, 100\%, and 105\% of the in vivo axial stretch. Dots show the experimental data, dashed lines the reduced SEF over the tested range (shaded), and dotted lines the same model extrapolated to 200~mmHg (open circles) using the thin-walled cylinder assumption. Right: axial stress versus axial stretch for the force--length tests at the indicated pressures (dots and dashed lines) and the model prediction at prescribed pressures of 30, 60, 100, and 200~mmHg (dotted lines). Stress axes are logarithmic.}
+\label{fig:extrap_fits_ivc}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{figures/term_contributions.pdf}
-\caption{Contribution of each term of the reduced SEF to the circumferential stress $\sigma_\theta$ during virtual inflation (stacked areas; black line, total). The vertical dashed line marks the model pressure at the largest tested circumferential stretch.}
-\label{fig:virtual_inflation_terms}
+\includegraphics[width=\textwidth]{figures/extrap_fits_jugular.pdf}
+\caption{Fitted and extrapolated responses of the jugular vein samples. Layout as in Figure~\ref{fig:extrap_fits_ivc}.}
+\label{fig:extrap_fits_jugular}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.75\textwidth]{figures/tangent_stiffness.pdf}
-\caption{Circumferential tangent stiffness $d\sigma_\theta/d\lambda_\theta$ (log scale) from the largest tested stretch to 200~mmHg. Colors indicate vein type (red, IVC; blue, jugular; green, saphenous).}
-\label{fig:virtual_inflation_stiffness}
+\includegraphics[width=\textwidth]{figures/extrap_fits_saphenous.pdf}
+\caption{Fitted and extrapolated responses of the saphenous vein samples. Layout as in Figure~\ref{fig:extrap_fits_ivc}. Axial data points below 0.5~kPa are outside the axis range.}
+\label{fig:extrap_fits_saphenous}
 \end{figure}

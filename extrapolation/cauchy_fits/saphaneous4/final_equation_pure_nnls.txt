@@ -1,0 +1,49 @@
+# Pure-NumPy NNLS refit for Vein 4, k=8
+# regression = weighted NNLS
+# coefficient_nonnegative = True
+# no_neural_network_used = True
+# no_tensorflow_used = True
+# circ_weight = 3.5
+# stress_mode = cauchy  (sigma = lambda dW/dlambda, coefficients in kPa)
+# derivative_mode = central differences in stretch
+# lhs_samples = 256
+# lhs_selected_candidate = 221 (polished)
+# lhs_objective = weighted_RMSE
+# Recruitment, dispersion, fiber angles, and per-curve offsets are
+# fixed at the selected candidate values. Candidate 0 is the
+# animal-specific trained value parsed from learned_recruitment.csv,
+# learned_curve_offsets.csv, and trained_weights.txt.
+
+W_Vein 4_k8(lambda_theta, lambda_z) =
+      +1.806722e+00 * psi[invariant, I1, Linear]
+    + +2.634138e+00 * psi[invariant, I2, Linear]
+    + +2.856656e+08 * psi[invariant, I4f, Cubic]
+    + +2.856656e+08 * psi[invariant, I4s, Cubic]
+    + +1.671594e+00 * psi[invariant, I4smc, Cubic]
+    + +1.252279e-01 * psi[invariant, I4el, Exp linear]
+    + +2.138365e-02 * psi[invariant, I8fs, Exp linear]
+    + +0.000000e+00 * psi[strain, strain, E_θ·E_z]
+
+# Fixed recruitment parameters (per family):
+#   f: lambda_lb=1.08181 lambda_ub=1.50361 mu=-0.783064 sigma=0.42042 tau=0.0146075 dist=lognormal shift=off
+#   s: lambda_lb=1.08181 lambda_ub=1.50361 mu=-0.783064 sigma=0.42042 tau=0.0146075 dist=lognormal shift=off
+#   el: lambda_lb=0.958217 lambda_ub=1.33665 mu=0.402591 sigma=0.351276 tau=0.121127 dist=lognormal shift=off
+#   smc: lambda_lb=0.864662 lambda_ub=1.12058 mu=-0.913346 sigma=0.825811 tau=0.00500102 dist=lognormal shift=off
+# Fixed dispersion: kappa_f=0.301963  kappa_s=0.301963
+# Fixed angles (deg): phi_f=-33.363  phi_s=33.363  phi_el=103.400  phi_smc=15.000
+
+# Metrics:
+#   RMSE_theta = 2.10188
+#   RMSE_z = 7.06737
+#   R2_theta = 0.963086
+#   R2_z = 0.886569
+#   R2_overall = 0.947507
+#   R2_weighted = 0.956466
+#   combined_RMSE = 3.36292
+#   weighted_RMSE = 2.57401
+#   RSS = 34968
+#   weighted_RSS = 63949.4
+#   AIC = 7514.01
+#   BIC = 7556.26
+#   condition_number = 4.35652e+18
+#   matrix_rank      = 7

@@ -1,0 +1,49 @@
+# Pure-NumPy NNLS refit for jugular_106, k=8
+# regression = weighted NNLS
+# coefficient_nonnegative = True
+# no_neural_network_used = True
+# no_tensorflow_used = True
+# circ_weight = 2.0
+# stress_mode = cauchy  (sigma = lambda dW/dlambda, coefficients in kPa)
+# derivative_mode = central differences in stretch
+# lhs_samples = 256
+# lhs_selected_candidate = 29 (polished)
+# lhs_objective = weighted_RMSE
+# Recruitment, dispersion, fiber angles, and per-curve offsets are
+# fixed at the selected candidate values. Candidate 0 is the
+# animal-specific trained value parsed from learned_recruitment.csv,
+# learned_curve_offsets.csv, and trained_weights.txt.
+
+W_jugular_106_k8(lambda_theta, lambda_z) =
+      +2.303661e+00 * psi[invariant, I1, Linear]
+    + +0.000000e+00 * psi[invariant, I2, Linear]
+    + +3.067585e+09 * psi[invariant, I4f, Cubic]
+    + +3.067585e+09 * psi[invariant, I4s, Cubic]
+    + +2.336345e+02 * psi[invariant, I4smc, Cubic]
+    + +0.000000e+00 * psi[invariant, I4el, Exp linear]
+    + +0.000000e+00 * psi[invariant, I8fs, Exp linear]
+    + +0.000000e+00 * psi[strain, strain, E_θ·E_z]
+
+# Fixed recruitment parameters (per family):
+#   f: lambda_lb=1.04177 lambda_ub=1.38985 mu=0.0225744 sigma=0.157144 tau=0.00537288 dist=lognormal shift=off
+#   s: lambda_lb=1.04177 lambda_ub=1.38985 mu=0.0225744 sigma=0.157144 tau=0.00537288 dist=lognormal shift=off
+#   el: lambda_lb=1.12682 lambda_ub=1.43797 mu=-1.63334 sigma=0.344869 tau=0.164554 dist=lognormal shift=off
+#   smc: lambda_lb=1.43563 lambda_ub=2.23124 mu=-0.661767 sigma=0.419088 tau=0.00500006 dist=lognormal shift=off
+# Fixed dispersion: kappa_f=0.0928116  kappa_s=0.0928116
+# Fixed angles (deg): phi_f=-63.000  phi_s=63.000  phi_el=101.465  phi_smc=-1.279
+
+# Metrics:
+#   RMSE_theta = 8.25635
+#   RMSE_z = 5.15654
+#   R2_theta = 0.829841
+#   R2_z = 0.691548
+#   R2_overall = 0.863133
+#   R2_weighted = 0.854328
+#   combined_RMSE = 7.35316
+#   weighted_RMSE = 7.72522
+#   RSS = 87699.9
+#   weighted_RSS = 160775
+#   AIC = 6486.2
+#   BIC = 6523.94
+#   condition_number = 2.01165e+18
+#   matrix_rank      = 7

@@ -1,0 +1,191 @@
+{
+  "animal": "jugular_143",
+  "k": 8,
+  "lhs_candidate": 96,
+  "lhs_kind": "polished",
+  "no_recruit_families": [
+    "el"
+  ],
+  "pair_diagonal_families": true,
+  "selected_terms": [
+    {
+      "group": "invariant",
+      "inv": "I1",
+      "term": "Linear",
+      "term_key": "invariant | I1 | Linear",
+      "scale": 1.0
+    },
+    {
+      "group": "invariant",
+      "inv": "I2",
+      "term": "Linear",
+      "term_key": "invariant | I2 | Linear",
+      "scale": 1.0
+    },
+    {
+      "group": "invariant",
+      "inv": "I4f",
+      "term": "Cubic",
+      "term_key": "invariant | I4f | Cubic",
+      "scale": 1.0
+    },
+    {
+      "group": "invariant",
+      "inv": "I4s",
+      "term": "Cubic",
+      "term_key": "invariant | I4s | Cubic",
+      "scale": 1.0
+    },
+    {
+      "group": "invariant",
+      "inv": "I4smc",
+      "term": "Cubic",
+      "term_key": "invariant | I4smc | Cubic",
+      "scale": 1.0
+    },
+    {
+      "group": "invariant",
+      "inv": "I4el",
+      "term": "Exp linear",
+      "term_key": "invariant | I4el | Exp linear",
+      "scale": 1.0
+    },
+    {
+      "group": "invariant",
+      "inv": "I8fs",
+      "term": "Exp linear",
+      "term_key": "invariant | I8fs | Exp linear",
+      "scale": 1.0
+    },
+    {
+      "group": "strain",
+      "inv": "strain",
+      "term": "E_\u03b8\u00b7E_z",
+      "term_key": "strain | strain | E_\u03b8\u00b7E_z",
+      "scale": 1.0
+    }
+  ],
+  "coefficients": [
+    {
+      "term_key": "invariant | I1 | Linear",
+      "coefficient": 0.0,
+      "col_norm": 216.5570986418297
+    },
+    {
+      "term_key": "invariant | I2 | Linear",
+      "coefficient": 1.1307716692975465,
+      "col_norm": 255.38727579947133
+    },
+    {
+      "term_key": "invariant | I4f | Cubic",
+      "coefficient": 330723.229470228,
+      "col_norm": 0.0003842449730814636
+    },
+    {
+      "term_key": "invariant | I4s | Cubic",
+      "coefficient": 330723.229470228,
+      "col_norm": 0.0003842449730814636
+    },
+    {
+      "term_key": "invariant | I4smc | Cubic",
+      "coefficient": 83.62934692908624,
+      "col_norm": 5.1317260255033625
+    },
+    {
+      "term_key": "invariant | I4el | Exp linear",
+      "coefficient": 2.928898074550955,
+      "col_norm": 67.51299497488331
+    },
+    {
+      "term_key": "invariant | I8fs | Exp linear",
+      "coefficient": 0.036877734888257366,
+      "col_norm": 6458.101456023374
+    },
+    {
+      "term_key": "strain | strain | E_\u03b8\u00b7E_z",
+      "coefficient": 0.0,
+      "col_norm": 36.06309484284639
+    }
+  ],
+  "animal_params": {
+    "recruit": {
+      "f": {
+        "lambda_lb": 1.053640985853816,
+        "lambda_ub": 1.8841158011195027,
+        "alpha": 4.488705158233643,
+        "beta": 4.488705158233643,
+        "tau": 0.0075913136824965,
+        "dist_type": "lognormal",
+        "shift_mode": "off",
+        "ref_lambda_theta": 0.9039633870124816,
+        "ref_lambda_z": 1.2640000581741333,
+        "logn_mu": -0.9100830554962158,
+        "logn_sigma": 0.0394911058247089
+      },
+      "s": {
+        "lambda_lb": 1.053640985853816,
+        "lambda_ub": 1.8841158011195027,
+        "alpha": 4.488705158233643,
+        "beta": 4.488705158233643,
+        "tau": 0.0075913136824965,
+        "dist_type": "lognormal",
+        "shift_mode": "off",
+        "ref_lambda_theta": 0.9039633870124816,
+        "ref_lambda_z": 1.2640000581741333,
+        "logn_mu": -0.9100830554962158,
+        "logn_sigma": 0.0394911058247089
+      },
+      "el": {
+        "lambda_lb": 1.0465203054989687,
+        "lambda_ub": 1.8107638025093826,
+        "alpha": 4.488705158233643,
+        "beta": 4.488705158233643,
+        "tau": 0.012469897030748432,
+        "dist_type": "lognormal",
+        "shift_mode": "off",
+        "ref_lambda_theta": 0.9039633870124816,
+        "ref_lambda_z": 1.2640000581741333,
+        "logn_mu": -0.9337973594665528,
+        "logn_sigma": 0.32665200784840775
+      },
+      "smc": {
+        "lambda_lb": 1.1224517209522842,
+        "lambda_ub": 1.6501556319134751,
+        "alpha": 4.488705158233643,
+        "beta": 4.488705158233643,
+        "tau": 0.00500033795833585,
+        "dist_type": "lognormal",
+        "shift_mode": "off",
+        "ref_lambda_theta": 0.9039633870124816,
+        "ref_lambda_z": 1.2640000581741333,
+        "logn_mu": -1.067800521850586,
+        "logn_sigma": 0.4777100533246993
+      }
+    },
+    "kappa_f": 0.0,
+    "kappa_s": 0.0,
+    "phi_f": -0.7417649320975901,
+    "phi_s": 0.7417649320975901,
+    "phi_el": 1.3089969389957472,
+    "phi_smc": -0.13983422683714097,
+    "curve_offsets": null,
+    "exp_coeff": {
+      "I1": 1.0,
+      "I2": 1.0,
+      "I4f": 1.0,
+      "I4s": 1.0,
+      "I4h": 1.0,
+      "I4d": 1.0,
+      "I4el": 0.4043138227940144,
+      "I4z": 1.0,
+      "I4smc": 1.0,
+      "I4theta": 1.0,
+      "I8fs": 4.879902325174802
+    }
+  },
+  "stress_scale": {
+    "theta_max": 1.0,
+    "z_max": 1.0
+  },
+  "stress_mode": "cauchy"
+}

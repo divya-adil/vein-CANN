@@ -1,0 +1,9 @@
+animal,k,lhs_candidate,lhs_kind,selected_rank,group,inv,term,coefficient,coefficient_nonnegative,scale,term_key,column_norm
+Vein 6,8,110,polished,1,invariant,I1,Linear,1.7711753873869232,True,1.0,invariant | I1 | Linear,247.69657394001527
+Vein 6,8,110,polished,2,invariant,I2,Linear,0.0,True,1.0,invariant | I2 | Linear,649.1532131113802
+Vein 6,8,110,polished,3,invariant,I4f,Cubic,176.45683408614175,True,1.0,invariant | I4f | Cubic,0.9958850421640009
+Vein 6,8,110,polished,4,invariant,I4s,Cubic,176.45683408614175,True,1.0,invariant | I4s | Cubic,0.9958850421640009
+Vein 6,8,110,polished,5,invariant,I4smc,Cubic,38.99197203710488,True,1.0,invariant | I4smc | Cubic,10.362258903739852
+Vein 6,8,110,polished,6,invariant,I4el,Exp linear,9.35225814918687e-06,True,1.0,invariant | I4el | Exp linear,45382121.53736646
+Vein 6,8,110,polished,7,invariant,I8fs,Exp linear,6.035220076160214,True,1.0,invariant | I8fs | Exp linear,42.18743744741992
+Vein 6,8,110,polished,8,strain,strain,E_θ·E_z,0.871613407354889,True,1.0,strain | strain | E_θ·E_z,114.06332578771078

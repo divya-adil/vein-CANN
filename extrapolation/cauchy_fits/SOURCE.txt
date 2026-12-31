@@ -1,0 +1,10 @@
+IVC_Dodge <- /Users/divya/VeinCANN/Fitted_results/Inferior_vena_cava/Dodge_v4_robust_lowreg_fixedfig/single_network_obj6_train_1000_32_L11e-07_poly7_scale-auto_all_protocols_train/all/reduced_model_cauchy_eval/eq24/Dodge/k8
+IVC_Lexus <- /Users/divya/VeinCANN/Fitted_results/Inferior_vena_cava/Lexus_v4_robust_lowreg_reproduced/single_network_obj6_train_1000_32_L11e-07_poly7_scale-auto_all_protocols_train/all/reduced_model_cauchy_eval/eq24/Lexus/k8
+Mercedes <- /Users/divya/VeinCANN/Fitted_results/Inferior_vena_cava/Mercedes_v4_v5_offset_tight/single_network_obj6_train_1000_32_L13e-05_poly10_scale-auto_all_protocols_train/all/reduced_model_cauchy_eval/eq24/Mercedes/k8
+jugular_106 <- /Users/divya/VeinCANN/Fitted_results/Jugular_vein/jugular_106/single_network_obj6_train_6200_32_L11e-05_poly7_scale-auto_all_protocols_train/all/reduced_model_cauchy_eval/eq24/jugular_106/k8
+jugular_142 <- /Users/divya/VeinCANN/Fitted_results/Jugular_vein/jugular_142/single_network_obj6_train_6200_32_L11e-05_poly7_scale-auto_all_protocols_train/all/reduced_model_cauchy_eval/eq24/jugular_142/k8
+jugular_143 <- /Users/divya/VeinCANN/Fitted_results/Jugular_vein/jugular_143/single_network_obj6_train_6200_32_L11e-05_poly7_scale-auto_all_protocols_train/all/reduced_model_cauchy_eval/eq24/jugular_143/k8
+saphaneous1 <- /Users/divya/VeinCANN/Fitted_results/Saphenous_vein/Vein1/single_network_obj6_train_6200_32_L11e-05_poly7_scale-auto_all_protocols_train/all/reduced_model_cauchy_eval/eq24/Vein 1/k8
+saphaneous4 <- /Users/divya/VeinCANN/Fitted_results/Saphenous_vein/Vein4/single_network_obj6_train_6200_32_L11e-05_poly7_scale-auto_all_protocols_train/all/reduced_model_cauchy_eval/eq24/Vein 4/k8
+saphaneous6 <- /Users/divya/VeinCANN/Fitted_results/Saphenous_vein/Vein6/single_network_obj6_train_6200_32_L11e-05_poly7_scale-auto_all_protocols_train/all/reduced_model_cauchy_eval/eq24/Vein 6/k8
+vendor/cauchy_solver_pure_sedf_nnls_refit_per_animal_fung.py = vein-CANN cauchy-stress @db2c0ac (script unchanged since 7f0af24, 2026-12-29 19:39, before the refits at 20:45)

@@ -1,109 +1,108 @@
-# Extrapolation check of the published reduced vein SEF
+# Extrapolation check of the reduced vein SEF (Eq. 24, Cauchy fits)
 
 Side analysis for the reviewer comment on whether the cubic recruitment terms
 (Φc(x) = x³) and the coupling terms keep physically reasonable stress growth
 beyond the tested 30 mmHg. It lives outside the main pipeline and is kept on the
 `extrapolation-check` branch only (not upstream).
 
-Nothing is refitted. The published fits (manuscript Table S4) are used exactly as
-fitted, and a virtual inflation test from 0 to 200 mmHg is run with each sample's
-own geometry.
+Nothing is refitted. The Cauchy-stress Eq. 24 fits of the nine native veins are
+used exactly as fitted, and a virtual inflation test up to 200 mmHg is run with
+each sample's own geometry.
 
 ```bash
 # from this folder
 python3 validate_reproduction.py   # must print REPRODUCTION PASSED
 python3 run_inflation.py
 python3 plot_results.py
+python3 plot_fits.py               # per-vein-type fit + extrapolation figures
 ```
 
-Results: `results/SUMMARY.md`, `results/figures/`, `results/inflation/criteria_summary.csv`,
-`results/reproduction_check.csv`.
+Results: `results/SUMMARY.md`, `results/figures/` (supplement figures:
+`extrap_fits_{ivc,jugular,saphenous}.pdf`), `results/inflation/criteria_summary.csv`,
+`results/reproduction_check.csv`, `results/cauchy_coefficients.csv`.
+Supplement text and table: `tables/supplement_virtual_inflation.tex`.
 
-## Where the published fits come from
+## Where the fits come from
 
-- **Source:** github.com/msbazzi/Vein-cann-sedf-sensitivity @ `99d947f3f`,
-  `pure_nnls_results/ALL_VEINS_v2_8T_plaincubic_tied_d1d2_multistart/best_by_animal`,
-  copied to `paper_fits/` (`paper_fits/SOURCE.txt`).
-- **Solver:** `scripts/pure_sedf_nnls_refit_per_animal_fung.py` from the same commit,
-  copied to `vendor/paper_solver_pure_sedf_nnls_refit_per_animal_fung.py`. Stresses are
-  computed with its own functions.
-- **Linear coefficients:** `paper_coefficients.csv` (Table S4 as printed).
-- **Nonlinear parameters** (recruitment of every family, fiber angles, dispersion, axial
-  Fung exponent, stress scales): `paper_nonlinear_parameters.csv`, one row per sample,
-  flattened from each `paper_fits/<sample>/selected_nonlinear_parameters.json`.
+- **Fits:** `~/VeinCANN/Fitted_results/<sample>/.../all/reduced_model_cauchy_eval/eq24/<animal>/k8`,
+  run 2026-12-29 with `--stress_mode cauchy`, copied to `cauchy_fits/` (`cauchy_fits/SOURCE.txt`).
+- **Solver:** vein-CANN `4. Evaluation/pure_sedf_nnls_refit_per_animal_fung.py`, branch
+  `cauchy-stress` @ `db2c0ac` (unchanged since `7f0af24`, before the refits; includes the
+  12-point recruitment quadrature fix), copied to `vendor/cauchy_solver_...py`. Stresses are
+  computed with its own `cauchy_design`.
+- **Tables:** `tables/eq24_cauchy_tables_from_VeinCANN.tex` is a copy of
+  `~/VeinCANN/Post_processing/eq24_pubstyle_figures/eq24_cauchy_tables.tex` (coefficients
+  and nonlinear parameters for these fits).
 
-| Table S4 | Fit folder | Data / geometry |
+| Label | Fit folder | Data / geometry |
 |---|---|---|
-| IVC1, IVC2, IVC3 | IVC_Dodge, IVC_Lexus, Mercedes | IVC Dodge, Lexus, Mercedes |
-| jugular1, jugular2, jugular3 | jugular_106, jugular_142, jugular_143 | jugular 106, 142, 143 |
-| saphaneous1, saphaneous2, saphaneous3 | saphaneous1, saphaneous4, saphaneous6 | saphenous vein 1, 4, 6 |
+| IVC I, II, III | IVC_Dodge, IVC_Lexus, Mercedes | IVC Dodge, Lexus, Mercedes |
+| Jugular I, II, III | jugular_106, jugular_142, jugular_143 | jugular 106, 142, 143 |
+| Saphenous I, II, III | saphaneous1, saphaneous4, saphaneous6 | saphenous vein 1, 4, 6 |
 
 `validate_reproduction.py` recomputes every fit at its own data points. It matches the
-solver's saved predictions to 0.0 kPa for all nine samples, and the R² values match the
-fit metrics.
+saved predictions to 0.0 kPa for all nine samples, and the R² values match the fit metrics.
 
-## The model as fitted, and how it differs from Eq. 24 as written
+## The model as fitted
 
-Ψ = c1(I1−3) + c2(I2−3) + c_d[(I4d1ʳᵉᶜ−1)³ + (I4d2ʳᵉᶜ−1)³] + c_θ(I4θʳᵉᶜ−1)³
-  + c_z[exp(w(I4z−1)) − 1] + c_d1d2 I8d1d2 + c_θz Eθ Ez
+W [kPa] = c1(I1−3) + c2(I2−3) + 2c_d[(I4d1ʳᵉᶜ−1)³ + (I4d2ʳᵉᶜ−1)³] + c_θ(I4θʳᵉᶜ−1)³
+  + c_z[exp(b_z(I4z−1)) − 1] + c_d1d2[exp(b_d1d2·I8d1d2) − 1] + c_θz Eθ Ez
 
-Things worth correcting or stating in the manuscript:
+with thin-wall Cauchy stresses σa = λa ∂W/∂λa and one energy for both directions
+(no per-direction stress scale).
 
-1. **The coefficients are not in kPa.** The solver multiplies the circumferential design
-   columns by θmax and the axial ones by zmax, the largest measured PD and FL stresses
-   (`stress_scale`). So σθ = θmax·Σcⱼ∂ⱼ and σz = zmax·Σcⱼ∂ⱼ. The coefficients are
-   dimensionless, and the same coefficient implies a different physical stiffness in the
-   two directions (θmax ≠ zmax), so the fitted model is not a single energy function.
-2. **The I8 term is linear** in the fits, not Φel(I8 − I8⁰) as in Eq. 24.
-3. **The axial term has a fitted Fung exponent** w (0.82–6.1), not exp(x) − 1.
-4. **The fiber directions are fitted.** The axial family's angle ranges from 76° to 115°,
-   and the circumferential family sits near 0°. The diagonals are mirrored (±φ) with
-   shared recruitment and dispersion.
-5. **Possible typo in Table S4:** jugular1's c_θ is 34,730 in the fit, printed as 35.
-6. **The axial family is not recruited** (consistent with Eq. 24). Mercedes alone has
-   per-curve recruitment offsets.
-
-Implementation note: the solver's paired-diagonal stress column already contains both
-diagonal families. It must be applied once (c_d), not once per diagonal row; applying it
-twice reproduces the fits wrongly.
+**Note on c_d:** with paired diagonals, the solver puts the paired column (both diagonal
+families) on both the d1 and d2 rows with one shared coefficient. The fitted stresses
+therefore contain 2c_d, and only this reproduces the saved predictions. The reported c_d
+(fit JSON, `eq24_cauchy_tables.tex`) is half the coefficient of Eq. 24 as written,
+c_d[(I4d1−1)³ + (I4d2−1)³].
 
 ## Inflation test
 
 At fixed λz (each PD protocol: in vivo and ±5%), λθ is swept and the pressure follows from
-training's thin-wall equilibrium, P = σθ·h/rᵢ, with the training's incompressible
-loaded-geometry reconstruction (h = H/(λθλz), r_mid = R_mid·λθ). Recruitment uses the PD
-branch flag and the curve id of the matching protocol, exactly as in the fit. Axial stress
-uses the fit's zmax scaling. As a check, the model pressure at the largest tested stretch
-comes out at 22–35 mmHg, consistent with the roughly 30 mmHg test limit.
+thin-wall equilibrium, P = σθ·h/rᵢ, with the incompressible loaded geometry
+(h = H/(λθλz), r_mid = R_mid·λθ). Recruitment uses the PD branch flag and the protocol's
+curve id, as in the fit. The model pressure at the largest tested stretch is 20–32 mmHg
+(in vivo λz), consistent with the 30 mmHg test limit.
 
-The model can give positive σθ below the unloaded diameter, so P may never reach zero; it
-has a minimum at low stretch (inside the tested range). The loading path starts there, and
-the criteria are applied to the extrapolated part, from the largest tested λθ up to 200 mmHg:
+Criteria on the extrapolated part, from the largest tested λθ up to 200 mmHg:
 
-- pressure increases monotonically with diameter (no peak, which would mean an
-  aneurysm-like instability);
-- the circumferential tangent stiffness dσθ/dλθ stays positive;
-- σθ keeps stiffening (d²σθ/dλθ² ≥ 0);
+- pressure increases monotonically with diameter;
+- the circumferential tangent stiffness dσθ/dλθ stays positive and increases;
 - axial stress stays tensile;
 - reported separately: the sign and size of the coupling-term contributions.
+
+`plot_fits.py` also predicts force–length responses at 30/60/100/200 mmHg over each sample's
+force–length λz range (λθ solved from thin-wall equilibrium on the FL branch).
+
+## Findings (in vivo λz unless noted)
+
+- All nine samples pass the core criteria under all three axial stretches.
+- Tangent stiffness rises 4–14× from 30 to 200 mmHg (43× for saphenous II).
+- The cubic terms carry 40–73% of σθ at 30 mmHg and 85–96% at 200 mmHg.
+- The coupling terms carry up to 48% of σθ at 30 mmHg (IVC I), falling with pressure in all
+  samples except jugular III (about 13% throughout); at most 13% at 200 mmHg.
+- The exponential I8 term reduces σz in eight samples (its coefficient is 0 in jugular I).
+  σz stays tensile at in vivo λz and ±5% (minimum 3.7 kPa). Below the in vivo axial stretch
+  (λz ≤ 1.16) at ≥ 100 mmHg, σz becomes compressive in jugular III and saphenous I, driven
+  by the I8 term.
 
 ## Caveats
 
 - **This shows how the model behaves when extrapolated, not that it is correct there.**
   There are no measurements above about 30 mmHg.
-- **The stress measure is the fitting convention** (2∂Ψ/∂C, with the stress scaling above),
-  not the Cauchy stress, so absolute values should not be compared with other studies
-  without converting.
 - **The jugular wall thickness is recorded as exactly 1 mm** in the source files, which
-  looks like a placeholder. Training used it, and the jugular pressures scale directly with it.
+  looks like a placeholder. The jugular pressures scale directly with it.
 - Thin-wall equations are used throughout, as in training and fitting.
 
 ## Contents
 
-- `paper_fits/`: the published fits (JSON, coefficients, metrics, saved predictions).
-- `paper_coefficients.csv`, `paper_nonlinear_parameters.csv`: all fit parameters in two tables.
+- `cauchy_fits/`: the Cauchy Eq. 24 fits (JSON, coefficients, metrics, saved predictions).
 - `data/`: copy of `~/VeinCANN/Input_data` (geometry and raw curves).
-- `fits/`: each sample's CANN outputs. These are not used by the current scripts and are
-  kept for reference (`fits/SOURCES.txt`).
-- `vendor/`: the paper solver, plus the earlier SEDF helper and reduced-model scripts for reference.
-- `common.py`, `validate_reproduction.py`, `run_inflation.py`, `plot_results.py`: the analysis.
+- `vendor/`: the Cauchy refit solver, plus earlier helper scripts for reference.
+- `common.py`, `validate_reproduction.py`, `run_inflation.py`, `plot_results.py`,
+  `plot_fits.py`: the analysis.
+- `legacy/`: the earlier analysis inputs for the published Table S4 fits (legacy stress
+  scaled by the maximum measured stresses): fits, solver, coefficient tables and
+  `make_latex_tables.py`. Its results are in git history (commit `34e80c9` and earlier).
+- `fits/`: each sample's CANN outputs, kept for reference (`fits/SOURCES.txt`).

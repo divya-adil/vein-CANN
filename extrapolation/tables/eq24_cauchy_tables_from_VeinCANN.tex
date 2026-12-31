@@ -1,0 +1,79 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Final best-fit linear coefficients of the equation-24 (``plain cubic'', tied $d_1$/$d_2$) reduced model, fit with Cauchy stress (\texttt{--stress\_mode cauchy}). All $c_j$ are physical stress coefficients in kPa -- there is no per-sample stress-scale normalization in this fit (unlike the legacy convention, where $c_j$ are dimensionless and multiply $\sigma_\theta^{\max}$ or $\sigma_z^{\max}$). $c_d$ is shared by the two diagonal families $d_1$ and $d_2$. Nonlinear parameters are in Table~\ref{tab:eq24_cauchy_nonlinear}.}
+\label{tab:eq24_cauchy_parameters}
+\begin{tabular}{lrrrrrrr}
+\hline
+Sample & $c_1$ [kPa] & $c_2$ [kPa] & $c_{\theta}$ [kPa] & $c_d$ [kPa] & $c_z$ [kPa] & $c_{d1d2}$ [kPa] & $c_{\theta z}$ [kPa] \\
+\hline
+Saphenous Vein & 3.83 & 0.833 & 5261.1 & 2025.7 & 4.77 & 0.573 & 1.89 \\
+Saphenous Vein II & 1.81 & 2.63 & 1.67 & $2.86 \times 10^{8}$ & 0.125 & 0.0214 & 0 \\
+Saphenous Vein III & 1.77 & 0 & 38.99 & 176.5 & $9.35 \times 10^{-6}$ & 6.04 & 0.872 \\
+Inferior Vena Cava & 0 & 0.118 & 0 & 5050.0 & 1.89 & 0.0916 & 4.46 \\
+Inferior Vena Cava II & 0 & 0.963 & $3.95 \times 10^{6}$ & 261.2 & 2.52 & 8.96 & 1.22 \\
+Inferior Vena Cava III & 0.614 & 0 & $5.50 \times 10^{5}$ & 0 & 0.496 & 1.46 & 1.59 \\
+Jugular Vein  & 2.3 & 0 & 233.6 & $3.07 \times 10^{9}$ & 0 & 0 & 0 \\
+Jugular Vein II & 0 & 0.806 & 5040.8 & $2.13 \times 10^{5}$ & 1.98 & 0.247 & 3.76 \\
+Jugular Vein III & 0 & 1.13 & 83.63 & $3.31 \times 10^{5}$ & 2.93 & 0.0369 & 0 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Nonlinear parameters of the equation-24 reduced model, fixed during the NNLS fit of the linear coefficients in Table~\ref{tab:eq24_cauchy_parameters}. (a) Fiber structure: angles are measured from the circumferential direction; the diagonal families are mirrored ($\varphi_{d2} = -\varphi_{d1}$) and share the dispersion $\kappa_d$; $b_z$ and $b_{d1d2}$ are the Fung curvature exponents of the (non-recruited) axial term $c_z[\exp(b_z(I_{4z}-1))-1]$ and the fiber-coupling term $c_{d1d2}[\exp(b_{d1d2}(I_{8,d1d2}-I_{8,d1d2}^0))-1]$. (b) Fiber recruitment: the slack stretch of each family follows a lognormal distribution (log-mean $\mu$, log-s.d.\ $\sigma$) on $[\lambda_{\mathrm{lb}},\lambda_{\mathrm{ub}}]$, and the fiber activation is smoothed with a softplus of width $\tau$; the two diagonal families share one set of recruitment parameters; the axial (elastin) family is not recruited and so has no row here.}
+\label{tab:eq24_cauchy_nonlinear}
+\begin{tabular}{lrrrrrr}
+\multicolumn{7}{l}{(a) Fiber structure} \\
+\hline
+Sample & $\varphi_{d}$ [$^\circ$] & $\kappa_d$ [-] & $\varphi_{\theta}$ [$^\circ$] & $\varphi_{z}$ [$^\circ$] & $b_z$ [-] & $b_{d1d2}$ [-] \\
+\hline
+Saphenous Vein & $\pm$39.5 & 0.283 & 15.0 & 90.2 & 0.43 & 5.00 \\
+Saphenous Vein II & $\pm$33.4 & 0.302 & 15.0 & 103.4 & 2.04 & 3.17 \\
+Saphenous Vein III & $\pm$41.0 & 0.139 & 15.0 & 100.9 & 5.00 & 0.30 \\
+Inferior Vena Cava & $\pm$25.1 & 0.119 & 7.9 & 91.4 & 0.81 & 3.29 \\
+Inferior Vena Cava II & $\pm$65.9 & 0.279 & -6.8 & 92.9 & 0.84 & 0.50 \\
+Inferior Vena Cava III & $\pm$15.0 & 0.008 & 0.2 & 75.2 & 1.37 & 0.90 \\
+Jugular Vein  & $\pm$63.0 & 0.093 & -1.3 & 101.5 & 0.97 & 4.90 \\
+Jugular Vein II & $\pm$53.7 & 0.127 & -1.2 & 105.0 & 0.68 & 5.00 \\
+Jugular Vein III & $\pm$42.5 & 0.000 & -8.0 & 75.0 & 0.40 & 4.88 \\
+\hline
+\end{tabular}
+
+\vspace{1em}
+\begin{tabular}{llrrrrr}
+\multicolumn{7}{l}{(b) Fiber recruitment} \\
+\hline
+Sample & Family & $\lambda_{\mathrm{lb}}$ [-] & $\lambda_{\mathrm{ub}}$ [-] & $\mu$ [-] & $\sigma$ [-] & $\tau$ [$10^{-3}$] \\
+\hline
+Saphenous Vein & $d_1, d_2$ & 0.9688 & 1.3780 & -0.938 & 0.475 & 6.19 \\
+              & $\theta$ & 0.9600 & 1.3694 & -1.000 & 0.487 & 18.78 \\
+\hline
+Saphenous Vein II & $d_1, d_2$ & 1.0818 & 1.5036 & -0.783 & 0.420 & 14.61 \\
+              & $\theta$ & 0.8647 & 1.1206 & -0.913 & 0.826 & 5.00 \\
+\hline
+Saphenous Vein III & $d_1, d_2$ & 0.9785 & 1.8978 & -0.599 & 0.253 & 5.75 \\
+              & $\theta$ & 1.1580 & 1.5621 & -0.909 & 0.450 & 5.00 \\
+\hline
+Inferior Vena Cava & $d_1, d_2$ & 1.0042 & 1.4154 & -1.034 & 0.414 & 6.28 \\
+              & $\theta$ & 1.3998 & 2.0218 & -0.993 & 0.444 & 8.73 \\
+\hline
+Inferior Vena Cava II & $d_1, d_2$ & 1.0370 & 1.9271 & -1.358 & 0.076 & 11.06 \\
+              & $\theta$ & 1.4647 & 1.7720 & 0.202 & 0.213 & 5.00 \\
+\hline
+Inferior Vena Cava III & $d_1, d_2$ & 1.0719 & 1.3288 & -2.055 & 0.212 & 13.81 \\
+              & $\theta$ & 0.8449 & 1.2899 & -1.067 & 0.167 & 6.33 \\
+\hline
+Jugular Vein  & $d_1, d_2$ & 1.0418 & 1.3898 & 0.023 & 0.157 & 5.37 \\
+              & $\theta$ & 1.4356 & 2.2312 & -0.662 & 0.419 & 5.00 \\
+\hline
+Jugular Vein II & $d_1, d_2$ & 1.0248 & 1.6121 & -0.840 & 0.153 & 6.06 \\
+              & $\theta$ & 1.1431 & 2.0856 & -0.249 & 0.344 & 5.01 \\
+\hline
+Jugular Vein III & $d_1, d_2$ & 1.0536 & 1.8841 & -0.910 & 0.039 & 7.59 \\
+              & $\theta$ & 1.1225 & 1.6502 & -1.068 & 0.478 & 5.00 \\
+\hline
+\end{tabular}
+\end{table}

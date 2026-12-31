@@ -22,7 +22,7 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
 from common import (DATA, MMHG_TO_KPA, RESULTS, SPECIMENS, load_data, load_fit, loaded_geometry,
-                    model_stresses, reference_geometry)
+                    model_stresses, reference_geometry, fl_curve_csv, pd_curve_role)
 
 FIG = RESULTS / "figures"
 FIG.mkdir(parents=True, exist_ok=True)
@@ -31,7 +31,7 @@ plt.rcParams.update({"font.size": 10, "font.family": "serif", "mathtext.fontset"
 DATA_GREYS = ["#2b2b2b", "#5e5e5e", "#9a9a9a", "#c4c4c4"]
 MODEL_REDS = ["#7f0000", "#c62828", "#ef6c4d", "#f4a582"]
 PRED_BLUES = ["#c6dbef", "#6baed6", "#2171b5", "#08306b"]
-PD_ORDER = [("pd95", "95% in-vivo stretch"), ("pd100", "in-vivo stretch"), ("pd105", "105% in-vivo stretch")]
+PD_ORDER = [("invivo-5%", "95% in-vivo stretch"), ("invivo", "in-vivo stretch"), ("invivo+5%", "105% in-vivo stretch")]
 PRED_PRESSURES = (30.0, 60.0, 100.0, 200.0)   # 30 mmHg = model at the highest tested pressure
 Y_FLOOR = 0.5   # kPa; log axes start here
 P_MAX = 200.0
@@ -46,11 +46,11 @@ def row_label(table_label: str) -> str:
     return table_label
 
 
-def fl_pressure_mmHg(curve_id: str) -> float:
-    hits = list(DATA.rglob(f"{curve_id}.csv"))
-    if not hits:
+def fl_pressure_mmHg(name: str, curve_id: str) -> float:
+    path = fl_curve_csv(name, curve_id)
+    if path is None:
         return float("nan")
-    return float(pd.read_csv(hits[0])["pressure_kPa"].median()) / MMHG_TO_KPA
+    return float(pd.read_csv(path)["pressure_kPa"].median()) / MMHG_TO_KPA
 
 
 def pressure_labels(pressures):
@@ -96,7 +96,7 @@ def left_panel(ax, fit, geom, pd_data):
     ax.axvspan(pd_data["lambda_theta"].min() - 1.0, data_max, color="0.93", zorder=0)
     x_hi = data_max
     for k, (suffix, _text) in enumerate(PD_ORDER):
-        grp = pd_data[pd_data["curve_id"].str.endswith(suffix)]
+        grp = pd_data[pd_data["curve_id"].map(pd_curve_role) == suffix]
         if grp.empty:
             continue
         cid = grp["curve_id"].iloc[0]
@@ -114,9 +114,9 @@ def left_panel(ax, fit, geom, pd_data):
     finish_log_axis(ax)
 
 
-def right_panel(ax, fit, geom, fl_data):
-    fl_ids = sorted(fl_data["curve_id"].unique(), key=fl_pressure_mmHg)
-    labels = pressure_labels([fl_pressure_mmHg(c) for c in fl_ids])
+def right_panel(ax, name, fit, geom, fl_data):
+    fl_ids = sorted(fl_data["curve_id"].unique(), key=lambda c: fl_pressure_mmHg(name, c))
+    labels = pressure_labels([fl_pressure_mmHg(name, c) for c in fl_ids])
     for k, cid in enumerate(fl_ids):
         g = fl_data[fl_data["curve_id"] == cid].sort_values("lambda_z")
         ax.scatter(g["lambda_z"], g["sigma_exp_kPa"], s=10, color=DATA_GREYS[k], alpha=0.9, zorder=2)
@@ -149,7 +149,7 @@ def figure_for(vein: str):
         data = load_data(name).drop_duplicates(subset=["curve_id", "lambda_theta", "lambda_z", "sigma_exp_kPa"])
         ax_t, ax_z = axes[row]
         left_panel(ax_t, fit, geom, data[data["branch"] == "PD"])
-        right_panel(ax_z, fit, geom, data[data["branch"] == "FL"])
+        right_panel(ax_z, name, fit, geom, data[data["branch"] == "FL"])
         ax_t.set_ylabel(r"$\sigma_\theta$ [kPa]")
         ax_z.set_ylabel(r"$\sigma_z$ [kPa]")
         ax_z.legend(fontsize=6.5, loc="upper left", frameon=False, ncol=2)
@@ -164,7 +164,7 @@ def figure_for(vein: str):
     axes[-1, 0].set_xlabel(r"$\lambda_\theta$ [-]")
     axes[-1, 1].set_xlabel(r"$\lambda_z$ [-]")
     fig.tight_layout()
-    stem = f"fits_{vein.lower()}"
+    stem = f"extrap_fits_{vein.lower()}"
     fig.savefig(FIG / f"{stem}.png", dpi=200, bbox_inches="tight")
     fig.savefig(FIG / f"{stem}.pdf", bbox_inches="tight")
     plt.close(fig)
